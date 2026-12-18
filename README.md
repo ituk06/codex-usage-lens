@@ -6,6 +6,10 @@ Track OpenAI Codex token usage locally by account, model and project. The macOS 
 
 [Codex Usage Lens ↗](https://ituk06.github.io/codex-usage-lens/) · **[Download statistics · ZIP](https://github.com/ituk06/codex-usage-lens/releases/latest/download/Codex-Statistics.zip)** · macOS · Windows · Linux
 
+**macOS account switcher · Sample accounts**
+
+<img src="docs/screenshots/manager-en.png" width="480" alt="macOS account switcher · Sample accounts">
+
 ![Codex · English](docs/screenshots/en.png)
 
 ## Python 3.9+

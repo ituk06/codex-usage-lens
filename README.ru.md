@@ -4,7 +4,11 @@
 
 Локальная статистика Codex по аккаунтам, моделям и проектам. Сравнивайте расход токенов, запросы и время задач за сегодня, 7 дней, 30 дней или всю историю.
 
-[Codex Usage Lens ↗](https://ituk06.github.io/codex-usage-lens/) · **[Скачать статистику · ZIP](https://github.com/ituk06/codex-usage-lens/releases/latest/download/Codex-Statistics.zip)** · macOS · Windows · Linux
+[Codex Usage Lens ↗](https://ituk06.github.io/codex-usage-lens/?lang=ru) · **[Скачать статистику · ZIP](https://github.com/ituk06/codex-usage-lens/releases/latest/download/Codex-Statistics.zip)** · macOS · Windows · Linux
+
+**Менеджер аккаунтов macOS · Демонстрационные данные**
+
+<img src="docs/screenshots/manager-ru.png" width="480" alt="Менеджер аккаунтов macOS · Демонстрационные данные">
 
 ![Codex · Русский](docs/screenshots/en.png)
 

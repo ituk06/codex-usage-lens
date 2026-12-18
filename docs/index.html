@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Codex Usage Lens — Token tracker and account switcher</title>
+<meta name="description" content="Track OpenAI Codex usage locally by account, project and model. See five-hour limits on Mac. Download the free dashboard for macOS, Windows and Linux.">
+<link rel="canonical" href="https://ituk06.github.io/codex-usage-lens/">
+<link rel="icon" href="lens.svg"><meta property="og:image" content="https://ituk06.github.io/codex-usage-lens/screenshots/en.png">
+<meta property="og:title" content="Codex Usage Lens — Local token tracker">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:32px}
+body{margin:0;color:#191919;background:#fdfdfb;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:-.015em}
+a{color:inherit;text-underline-offset:4px}button,a{touch-action:manipulation}button{font:inherit;cursor:pointer;color:inherit}button:focus-visible,a:focus-visible{outline:3px solid #10a37f;outline-offset:3px}
+main,header,footer{max-width:1220px;margin:auto;padding-inline:5%}header,nav,.brand,.actions,footer,.tabs{display:flex;align-items:center;gap:22px}
+header,footer{justify-content:space-between;padding-block:25px}header{font-weight:500;font-size:14px}
+.brand{font-size:19px;font-weight:650;letter-spacing:-.04em;gap:10px}header a,.actions a{text-decoration:none}nav a:hover,footer a:hover{text-decoration:underline}
+#locale,.btn,.tabs button{border:1px solid #dededb;background:transparent;border-radius:40px;padding:11px 19px;font-size:15px;font-weight:550;transition:.18s}
+#locale{padding:7px 13px;font-size:13px}.btn:hover,#locale:hover{background:#eee}.primary,.tabs [aria-pressed=true]{color:white;background:#181818;border-color:#181818}.primary:hover{background:#383838}
+.hero,.split{display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:center;padding:68px 0 94px}
+h1,h2,h3,p{margin:0}h1,h2{font-weight:590;letter-spacing:-.061em;line-height:1.04;text-wrap:balance}h1{font-size:clamp(50px,5.3vw,78px);margin:23px 0}h2{font-size:clamp(38px,4vw,56px);margin-bottom:20px}h3{font-size:21px;letter-spacing:-.035em;font-weight:600}
+p{color:#5d5e60;max-width:490px;font-size:18px}.tag{display:inline-flex;align-items:center;gap:8px;color:#176850;font-weight:550;font-size:14px}.tag:before{content:"";width:8px;height:8px;background:#159a73;border-radius:50%;box-shadow:0 0 0 4px #dff3ea}
+.actions{margin:30px 0 15px;gap:10px;flex-wrap:wrap}small,footer,figcaption{font-size:13px;color:#676969}
+.stage{position:relative;isolation:isolate;border-radius:34px;background:radial-gradient(ellipse at 32% 30%,#f2fff9,transparent 58%),linear-gradient(130deg,#cfebe3,#86c6b4);overflow:hidden;min-height:520px;display:grid;align-content:center;justify-items:center;padding:44px 8%}
+.stage:before{content:"";position:absolute;inset:-35%;z-index:-1;background:repeating-radial-gradient(ellipse at 90% 95%,transparent 0 18px,#fff5 19px,transparent 20px 29px);transform:rotate(-26deg)}
+.stage img{border-radius:16px;box-shadow:0 20px 45px #033c3540,0 3px 8px #001c1740;width:100%;max-width:400px;display:block}
+figcaption{text-align:center;margin-top:12px}figure{margin:0;min-width:0}
+.split{border-top:1px solid #e6e6e3;grid-template-columns:1.2fr 1fr;padding-block:90px;gap:8%}
+.preview{display:block;width:100%;border-radius:24px;box-shadow:0 20px 42px #0001}
+.tabs{gap:4px;border-radius:40px;padding:4px;background:#ededeb;width:fit-content;margin-top:22px}.tabs button{border:0;font-size:14px;padding:8px 15px}
+#install{background:#f1f2ef;border-radius:32px;padding:clamp(24px,5vw,62px);margin-bottom:60px}
+#install p{max-width:760px}pre{padding:20px;color:#a6f4d9;background:#212121;border-radius:16px;font-size:16px;overflow:auto}
+details{border-bottom:1px solid #ddd;padding:19px 0}summary{cursor:pointer;font-size:19px;font-weight:550}details p{font-size:16px;margin-top:14px;max-width:790px}
+footer{padding-block:52px;flex-wrap:wrap}footer a{color:#272727}
+@media(max-width:850px){.hero,.split{grid-template-columns:1fr;gap:38px;padding-block:42px}.split figure{order:2}.stage{min-height:0;padding:9%}nav a:first-child{display:none}.hero p{max-width:610px}h1{font-size:clamp(44px,9vw,66px)}.preview{max-width:570px;margin:auto}}
+@media(max-width:510px){nav{gap:10px}.brand{font-size:16px;gap:6px}.brand img{width:30px}header{gap:6px;font-size:13px}#locale{padding:6px 9px}.btn{font-size:14px;padding:11px 15px}.stage{padding:7% 4%;border-radius:22px}.stage img{border-radius:12px}.tabs button{font-size:13px;padding:7px 11px}p{font-size:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head>
+<body>
+<header><a class="brand" href="./"><img src="lens.svg" width="36" alt="">Codex Usage Lens</a><nav><a href="#install" data-ru="Установка">Install</a><a href="https://github.com/ituk06/codex-usage-lens">GitHub ↗</a><button id="locale" aria-label="Switch language">RU</button></nav></header>
+<main>
+<section class="hero"><div>
+<span class="tag" data-ru="Бесплатно · Открытый код">Free &amp; open source</span>
+<h1 data-ru="Когда вернётся лимит Codex?">When does your Codex limit reset?</h1>
+<p data-ru="В меню Mac видно, сколько осталось на каждом аккаунте и когда обновится пятичасовой лимит. В статистике можно сравнить расход токенов по проектам и моделям.">See the balance and next five-hour reset for each account in your Mac menu bar. Open the dashboard to compare token usage across projects and models.</p>
+<div class="actions"><a class="btn primary" href="#install" data-ru="Скачать статистику ↓">Get the dashboard ↓</a><a class="btn" href="https://github.com/ituk06/codex-usage-lens#native-builds" data-ru="Собрать менеджер ↗">Build the switcher ↗</a></div>
+<small data-ru="Статистика · macOS, Windows и Linux · Python 3.9+">Dashboard · macOS, Windows &amp; Linux · Python 3.9+</small>
+</div>
+<figure><div class="stage"><img id="manager" src="screenshots/manager-en.png" alt="Mac account menu with five-hour and weekly usage bars, remaining percentages and reset times"></div>
+<figcaption data-ru="Менеджер для macOS · Пример с тремя аккаунтами">macOS account switcher · Three example accounts</figcaption></figure>
+</section>
+<section class="split" id="dashboard"><figure><a id="zoom" href="screenshots/en.png"><img id="stats" class="preview" src="screenshots/en.png" alt="Codex dashboard showing daily usage and token shares by account"></a><figcaption data-ru="Обезличенные данные · Нажмите, чтобы увеличить">Anonymized usage · Select to enlarge</figcaption></figure>
+<div><h2 data-ru="Куда уходят токены?">Where do your tokens go?</h2>
+<p data-ru="Сравните день, неделю, 30 дней или всю историю. Смотрите входящие и исходящие токены, долю кеша, число запросов и время задач.">Compare today, the last week, 30 days or all time. Break down input, cache, output and reasoning tokens alongside turns and task time.</p>
+<div class="tabs" aria-label="Screenshot preview"><button id="dark" aria-pressed="true" data-ru="Графит · EN">Graphite · EN</button><button id="gradient" aria-pressed="false" data-ru="Градиент · RU">Gradient · RU</button></div></div></section>
+<section id="install"><h2 data-ru="Запуск статистики">Run the dashboard</h2>
+<p data-ru="Скачайте архив, распакуйте и выполните команду в этой папке. Нужен Python 3.9 или новее. Статистика откроется в браузере.">Download and extract the ZIP, then run the command in the extracted folder. You’ll need Python 3.9 or later. The dashboard opens in your browser.</p>
+<div class="actions"><a class="btn primary" href="https://github.com/ituk06/codex-usage-lens/releases/latest/download/Codex-Statistics.zip" data-ru="Скачать ZIP ↓">Download ZIP ↓</a><a class="btn" href="https://github.com/ituk06/codex-usage-lens/releases/latest" data-ru="О релизе ↗">Release notes ↗</a></div>
+<div class="tabs" id="os"><button aria-pressed="true">macOS</button><button aria-pressed="false">Windows</button><button aria-pressed="false">Linux</button></div>
+<pre dir="ltr"><code id="command">sh macOS.command</code></pre>
+<small data-ru="Остановить — Ctrl+C. Проверено на macOS. Запуск на Windows и Linux ещё не проверен.">Stop with Ctrl+C. Tested on macOS. Windows and Linux have not yet been verified.</small></section>
+<details><summary data-ru="Что входит в ZIP?">Does the ZIP include the account switcher?</summary><p data-ru="Архив содержит только статистику. Менеджер аккаунтов доступен в исходном коде для macOS и Windows. На Linux доступна только статистика.">The ZIP contains the dashboard only. The native switcher is available from source for macOS and Windows. Linux supports the dashboard only.</p></details>
+<details><summary data-ru="Где хранятся данные?">Where does the dashboard read my data?</summary><p data-ru="Просмотрщик читает локальные журналы Codex и показывает статистику через 127.0.0.1. Не делитесь локальной ссылкой. Эта страница показывает только скриншоты.">The viewer reads local Codex logs and serves results on 127.0.0.1. Keep the local URL private. This website displays screenshots only.</p></details>
+<details><summary data-ru="Как расход привязывается к аккаунту?">How are tokens assigned to accounts?</summary><p data-ru="Приложение для Mac записывает смену профиля. Если записи нет, используется создатель чата. При смене аккаунта внутри старого чата возможны неточности. Время параллельных задач суммируется.">The Mac app records account switches. Without a log, the viewer uses the chat creator, which can misattribute older chats after a switch. Parallel task durations are added together.</p></details>
+</main>
+<footer><span data-ru="Независимый проект · Не связан с OpenAI">Independent project · Unaffiliated with OpenAI</span><a href="https://github.com/liuzhao1225/codex-account-switcher">Based on liuzhao1225’s switcher ↗</a><a href="https://github.com/ituk06/codex-usage-lens/blob/main/LICENSE">MIT License</a></footer>
+<script>
+const el=id=>document.getElementById(id);
+function preview(ru){
+ const url='screenshots/'+(ru?'ru':'en')+'.png';
+ el('zoom').href=el('stats').src=url;
+ el('gradient').setAttribute('aria-pressed',String(ru));el('dark').setAttribute('aria-pressed',String(!ru))
+}
+el('dark').onclick=()=>preview(false);el('gradient').onclick=()=>preview(true);
+function language(ru){
+ document.documentElement.lang=ru?'ru':'en';
+ document.querySelectorAll('[data-ru]').forEach(n=>{n.dataset.en??=n.textContent;n.textContent=ru?n.dataset.ru:n.dataset.en});
+ el('manager').src='screenshots/manager-'+(ru?'ru':'en')+'.png';
+ el('locale').textContent=ru?'EN':'RU';preview(ru)
+}
+el('locale').onclick=()=>language(document.documentElement.lang!=='ru');
+language(new URLSearchParams(location.search).get('lang')==='ru');
+const platforms=[...el('os').children];
+platforms.forEach((b,i)=>b.onclick=()=>{
+ platforms.forEach(t=>t.setAttribute('aria-pressed',String(t===b)));
+ el('command').textContent=['sh macOS.command','cmd /c Windows.cmd','sh Linux.sh'][i]
+});
+platforms[/Win/.test(navigator.platform)?1:/Linux/.test(navigator.platform)?2:0].click();
+</script></body></html>

@@ -6,6 +6,10 @@ Estatísticas locais do Codex por conta, modelo e projeto. Compare tokens, pedid
 
 [Codex Usage Lens ↗](https://ituk06.github.io/codex-usage-lens/) · **[Baixar estatísticas · ZIP](https://github.com/ituk06/codex-usage-lens/releases/latest/download/Codex-Statistics.zip)** · macOS · Windows · Linux
 
+**macOS account switcher · Sample accounts**
+
+<img src="docs/screenshots/manager-en.png" width="480" alt="macOS account switcher · Sample accounts">
+
 ![Codex · Português](docs/screenshots/en.png)
 
 ## Python 3.9+

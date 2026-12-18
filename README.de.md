@@ -1,0 +1,32 @@
+# Codex Usage Lens · Token Tracker & Account Switcher
+
+[English](README.md) · [Русский](README.ru.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · [Português](README.pt.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [हिन्दी](README.hi.md) · [العربية](README.ar.md)
+
+Lokale Codex-Statistiken nach Konto, Modell und Projekt. Vergleiche Tokens, Anfragen und Aufgabenzeiten für heute, 7 Tage, 30 Tage oder den gesamten Verlauf.
+
+[Codex Usage Lens ↗](https://ituk06.github.io/codex-usage-lens/) · **[Statistik herunterladen · ZIP](https://github.com/ituk06/codex-usage-lens/releases/latest/download/Codex-Statistics.zip)** · macOS · Windows · Linux
+
+![Codex · Deutsch](docs/screenshots/en.png)
+
+## Python 3.9+
+
+ZIP entpacken, Python 3.9+ installieren und den Befehl im entpackten Ordner ausführen. Die Ansicht öffnet sich im Browser. Mit ↻ aktualisieren und mit Ctrl+C beenden.
+
+| OS | Terminal |
+| --- | --- |
+| Windows | `cmd /c Windows.cmd` |
+| macOS | `sh macOS.command` |
+| Linux | `sh Linux.sh` |
+
+Die portable Version zeigt nur Statistiken. Der Kontowechsler ist als Quellcode für macOS und Windows verfügbar. Linux unterstützt nur die Statistik.
+
+Die Zuordnung folgt dem Wechselprotokoll oder dem Chat-Ersteller. Parallele Zeiten werden addiert. Cache und Reasoning sind enthalten.
+
+<details>
+<summary>Design</summary>
+
+![Design](docs/screenshots/ru.png)
+
+</details>
+
+[Upstream · liuzhao1225](https://github.com/liuzhao1225/codex-account-switcher) · [MIT](LICENSE) · [Source](portable/stats.py)

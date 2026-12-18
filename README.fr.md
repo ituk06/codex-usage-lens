@@ -1,0 +1,32 @@
+# Codex Usage Lens · Token Tracker & Account Switcher
+
+[English](README.md) · [Русский](README.ru.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · [Português](README.pt.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [हिन्दी](README.hi.md) · [العربية](README.ar.md)
+
+Statistiques locales de Codex par compte, modèle et projet. Comparez les jetons, les requêtes et la durée des tâches sur un jour, 7 jours, 30 jours ou tout l’historique.
+
+[Codex Usage Lens ↗](https://ituk06.github.io/codex-usage-lens/) · **[Télécharger le tableau de bord · ZIP](https://github.com/ituk06/codex-usage-lens/releases/latest/download/Codex-Statistics.zip)** · macOS · Windows · Linux
+
+![Codex · Français](docs/screenshots/en.png)
+
+## Python 3.9+
+
+Décompressez le ZIP, installez Python 3.9+ et lancez la commande dans le dossier extrait. Le tableau s’ouvre dans le navigateur. Actualisez avec ↻ et arrêtez avec Ctrl+C.
+
+| OS | Terminal |
+| --- | --- |
+| Windows | `cmd /c Windows.cmd` |
+| macOS | `sh macOS.command` |
+| Linux | `sh Linux.sh` |
+
+La version portable affiche les statistiques. Le sélecteur de comptes est disponible en code source pour macOS et Windows. Linux prend en charge les statistiques uniquement.
+
+Le journal des changements de compte prime sur le créateur du chat. Les durées parallèles se cumulent. Cache et raisonnement inclus.
+
+<details>
+<summary>Apparence</summary>
+
+![Apparence](docs/screenshots/ru.png)
+
+</details>
+
+[Upstream · liuzhao1225](https://github.com/liuzhao1225/codex-account-switcher) · [MIT](LICENSE) · [Source](portable/stats.py)

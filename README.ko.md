@@ -1,0 +1,32 @@
+# Codex Usage Lens · Token Tracker & Account Switcher
+
+[English](README.md) · [Русский](README.ru.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · [Português](README.pt.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [हिन्दी](README.hi.md) · [العربية](README.ar.md)
+
+계정, 모델, 프로젝트별 Codex 통계입니다. 오늘, 7일, 30일 또는 전체 기간의 토큰, 요청 및 작업 시간을 비교하세요.
+
+[Codex Usage Lens ↗](https://ituk06.github.io/codex-usage-lens/) · **[통계 다운로드 · ZIP](https://github.com/ituk06/codex-usage-lens/releases/latest/download/Codex-Statistics.zip)** · macOS · Windows · Linux
+
+![Codex · 한국어](docs/screenshots/en.png)
+
+## Python 3.9+
+
+ZIP을 풀고 Python 3.9 이상을 설치한 다음 해당 폴더에서 아래 명령을 실행하세요. 브라우저에서 열립니다. ↻로 새로 고침하고 Ctrl+C로 종료하세요.
+
+| OS | Terminal |
+| --- | --- |
+| Windows | `cmd /c Windows.cmd` |
+| macOS | `sh macOS.command` |
+| Linux | `sh Linux.sh` |
+
+휴대용 버전은 통계 전용입니다. macOS와 Windows용 계정 전환기는 소스로 제공됩니다. Linux에서는 통계만 지원합니다.
+
+전환 기록이 없으면 대화 생성자 기준으로 집계합니다. 병렬 시간은 합산되며 캐시와 추론은 총계에 포함됩니다.
+
+<details>
+<summary>테마</summary>
+
+![테마](docs/screenshots/ru.png)
+
+</details>
+
+[Upstream · liuzhao1225](https://github.com/liuzhao1225/codex-account-switcher) · [MIT](LICENSE) · [Source](portable/stats.py)

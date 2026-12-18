@@ -4,9 +4,9 @@
 
 Локальная статистика Codex по аккаунтам, моделям и проектам. Сравнивайте расход токенов, запросы и время задач за сегодня, 7 дней, 30 дней или всю историю.
 
-[Codex Usage Lens ↗](https://ituk06.github.io/codex-usage-lens/ru.html) · [v1.1.0](https://github.com/ituk06/codex-usage-lens/releases/tag/v1.1.0)
+[Codex Usage Lens ↗](https://ituk06.github.io/codex-usage-lens/ru.html) · [v2.0.0](https://github.com/ituk06/codex-usage-lens/releases/tag/v2.0.0)
 
-[macOS · DMG](https://github.com/ituk06/codex-usage-lens/releases/download/v1.1.0/Codex-Usage-Lens-macOS-universal.dmg) · [Windows · EXE](https://github.com/ituk06/codex-usage-lens/releases/download/v1.1.0/Codex-Usage-Lens-Windows-x64.exe) · [Linux x64 · DEB](https://github.com/ituk06/codex-usage-lens/releases/download/v1.1.0/Codex-Usage-Lens-Linux-amd64.deb) · [Linux ARM64 · DEB](https://github.com/ituk06/codex-usage-lens/releases/download/v1.1.0/Codex-Usage-Lens-Linux-arm64.deb)
+[macOS · DMG](https://github.com/ituk06/codex-usage-lens/releases/download/v2.0.0/Codex-Usage-Lens-macOS-universal.dmg) · [Windows · EXE](https://github.com/ituk06/codex-usage-lens/releases/download/v2.0.0/Codex-Usage-Lens-Windows-x64.exe) · [Linux x64 · DEB](https://github.com/ituk06/codex-usage-lens/releases/download/v2.0.0/Codex-Usage-Lens-Linux-amd64.deb) · [Linux ARM64 · DEB](https://github.com/ituk06/codex-usage-lens/releases/download/v2.0.0/Codex-Usage-Lens-Linux-arm64.deb)
 
 **Менеджер аккаунтов macOS · Демонстрационные данные**
 
@@ -16,7 +16,7 @@
 
 ## Без Python
 
-macOS 14+ — менеджер аккаунтов и статистика. Windows x64 и Debian/Ubuntu — только статистика. Python не нужен.
+macOS 14+ — меню, переключение аккаунтов и напоминания. Windows и Debian/Ubuntu — статистика, профили CLI и лимиты. Python не нужен. Установите официальный Codex CLI так, чтобы команда codex была доступна в PATH, и перезапустите Lens. Нажмите «Добавить аккаунт», войдите, затем нажмите «Выбрать» и «Открыть CLI». У каждого профиля своя история. Выбор действует только для новых терминалов из Lens. Codex Desktop и открытые сеансы останутся на прежнем аккаунте. Для Linux нужен x-terminal-emulator или xterm.
 
 ## Python 3.9+ · ZIP
 
@@ -29,8 +29,6 @@ macOS 14+ — менеджер аккаунтов и статистика. Windo
 | Windows | `cmd /c Windows.cmd` |
 | macOS | `sh macOS.command` |
 | Linux | `sh Linux.sh` |
-
-Переносная версия только читает статистику. Переключатель для macOS и Windows доступен в исходниках. Для Linux доступна только статистика.
 
 Аккаунт определяется по журналу переключений, а при его отсутствии — по создателю чата. Время параллельных задач суммируется. Кеш и рассуждения включены в итог.
 

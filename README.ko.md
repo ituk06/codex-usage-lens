@@ -4,9 +4,9 @@
 
 계정, 모델, 프로젝트별 Codex 통계입니다. 오늘, 7일, 30일 또는 전체 기간의 토큰, 요청 및 작업 시간을 비교하세요.
 
-[Codex Usage Lens ↗](https://ituk06.github.io/codex-usage-lens/) · [v1.1.0](https://github.com/ituk06/codex-usage-lens/releases/tag/v1.1.0)
+[Codex Usage Lens ↗](https://ituk06.github.io/codex-usage-lens/) · [v2.0.0](https://github.com/ituk06/codex-usage-lens/releases/tag/v2.0.0)
 
-[macOS · DMG](https://github.com/ituk06/codex-usage-lens/releases/download/v1.1.0/Codex-Usage-Lens-macOS-universal.dmg) · [Windows · EXE](https://github.com/ituk06/codex-usage-lens/releases/download/v1.1.0/Codex-Usage-Lens-Windows-x64.exe) · [Linux x64 · DEB](https://github.com/ituk06/codex-usage-lens/releases/download/v1.1.0/Codex-Usage-Lens-Linux-amd64.deb) · [Linux ARM64 · DEB](https://github.com/ituk06/codex-usage-lens/releases/download/v1.1.0/Codex-Usage-Lens-Linux-arm64.deb)
+[macOS · DMG](https://github.com/ituk06/codex-usage-lens/releases/download/v2.0.0/Codex-Usage-Lens-macOS-universal.dmg) · [Windows · EXE](https://github.com/ituk06/codex-usage-lens/releases/download/v2.0.0/Codex-Usage-Lens-Windows-x64.exe) · [Linux x64 · DEB](https://github.com/ituk06/codex-usage-lens/releases/download/v2.0.0/Codex-Usage-Lens-Linux-amd64.deb) · [Linux ARM64 · DEB](https://github.com/ituk06/codex-usage-lens/releases/download/v2.0.0/Codex-Usage-Lens-Linux-arm64.deb)
 
 **macOS account switcher · Sample accounts**
 
@@ -16,7 +16,7 @@
 
 ## Standalone installers
 
-macOS 14+ includes the switcher and dashboard. Windows x64 and Debian/Ubuntu installers include the dashboard only. No Python required.
+macOS 14+ includes native switching and reminders. Windows and Debian/Ubuntu include analytics, CLI profiles and limits. No Python required. Install the official Codex CLI on PATH and restart Lens. Choose Add account to sign in, then Switch and Open CLI. Each profile has its own session history. Only new terminals opened from Lens use your selection. Codex Desktop and existing terminals stay unchanged. Linux needs x-terminal-emulator or xterm.
 
 ## Python 3.9+ · ZIP
 
@@ -29,8 +29,6 @@ ZIP을 풀고 Python 3.9 이상을 설치한 다음 해당 폴더에서 아래 �
 | Windows | `cmd /c Windows.cmd` |
 | macOS | `sh macOS.command` |
 | Linux | `sh Linux.sh` |
-
-휴대용 버전은 통계 전용입니다. macOS와 Windows용 계정 전환기는 소스로 제공됩니다. Linux에서는 통계만 지원합니다.
 
 전환 기록이 없으면 대화 생성자 기준으로 집계합니다. 병렬 시간은 합산되며 캐시와 추론은 총계에 포함됩니다.
 

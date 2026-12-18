@@ -2,7 +2,7 @@
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Codex Usage Lens — Статистика токенов и лимиты Codex</title>
-<meta name="description" content="Локальная статистика токенов OpenAI Codex по аккаунтам, проектам и моделям. Лимиты на Mac. Скачать для macOS, Windows и Linux.">
+<meta name="description" content="Локальная статистика токенов OpenAI Codex по аккаунтам, проектам и моделям. Лимиты по аккаунтам. Скачать для macOS, Windows и Linux.">
 <link rel="canonical" href="https://ituk06.github.io/codex-usage-lens/ru.html">
 <link rel="icon" href="lens.svg"><meta property="og:image" content="https://ituk06.github.io/codex-usage-lens/screenshots/en.png">
 <meta property="og:title" content="Codex Usage Lens — Local token tracker">
@@ -44,7 +44,7 @@ footer{padding-block:52px;flex-wrap:wrap}footer a{color:#272727}
 #guides a{display:block;padding:18px 0;border-top:1px solid #ddd;text-decoration:none;font-size:18px;font-weight:500}#guides a:hover{color:#087756}
 </style><link rel="alternate" hreflang="en" href="https://ituk06.github.io/codex-usage-lens/"><link rel="alternate" hreflang="ru" href="https://ituk06.github.io/codex-usage-lens/ru.html">
 <link rel="alternate" hreflang="x-default" href="https://ituk06.github.io/codex-usage-lens/">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Codex Usage Lens", "applicationCategory": "DeveloperApplication", "softwareVersion": "1.1.0", "url": "https://ituk06.github.io/codex-usage-lens/ru.html", "operatingSystem": ["macOS 14+", "Windows x64", "Linux (Debian, Ubuntu)"], "description": "Локальная статистика токенов OpenAI Codex по аккаунтам, проектам и моделям. Лимиты на Mac. Скачать для macOS, Windows и Linux.", "downloadUrl": ["https://github.com/ituk06/codex-usage-lens/releases/download/v1.1.0/Codex-Usage-Lens-macOS-universal.dmg", "https://github.com/ituk06/codex-usage-lens/releases/download/v1.1.0/Codex-Usage-Lens-Windows-x64.exe", "https://github.com/ituk06/codex-usage-lens/releases/download/v1.1.0/Codex-Usage-Lens-Linux-amd64.deb", "https://github.com/ituk06/codex-usage-lens/releases/download/v1.1.0/Codex-Usage-Lens-Linux-arm64.deb"], "screenshot": ["https://ituk06.github.io/codex-usage-lens/screenshots/manager-ru.png", "https://ituk06.github.io/codex-usage-lens/screenshots/ru.png"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "license": "https://github.com/ituk06/codex-usage-lens/blob/main/LICENSE", "sameAs": "https://github.com/ituk06/codex-usage-lens"}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Codex Usage Lens", "applicationCategory": "DeveloperApplication", "softwareVersion": "2.0.0", "url": "https://ituk06.github.io/codex-usage-lens/ru.html", "operatingSystem": ["macOS 14+", "Windows x64", "Linux (Debian, Ubuntu)"], "description": "Локальная статистика токенов OpenAI Codex по аккаунтам, проектам и моделям. Лимиты по аккаунтам. Скачать для macOS, Windows и Linux.", "downloadUrl": ["https://github.com/ituk06/codex-usage-lens/releases/download/v2.0.0/Codex-Usage-Lens-macOS-universal.dmg", "https://github.com/ituk06/codex-usage-lens/releases/download/v2.0.0/Codex-Usage-Lens-Windows-x64.exe", "https://github.com/ituk06/codex-usage-lens/releases/download/v2.0.0/Codex-Usage-Lens-Linux-amd64.deb", "https://github.com/ituk06/codex-usage-lens/releases/download/v2.0.0/Codex-Usage-Lens-Linux-arm64.deb"], "screenshot": ["https://ituk06.github.io/codex-usage-lens/screenshots/manager-ru.png", "https://ituk06.github.io/codex-usage-lens/screenshots/ru.png"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "license": "https://github.com/ituk06/codex-usage-lens/blob/main/LICENSE", "sameAs": "https://github.com/ituk06/codex-usage-lens"}</script></head>
 <body>
 <header><a class="brand" href="ru.html"><img src="lens.svg" width="36" alt="">Codex Usage Lens</a><nav><a href="#install">Установка</a><a href="https://github.com/ituk06/codex-usage-lens">GitHub ↗</a><a id="locale" href="./" lang="en">EN</a></nav></header>
 <main>
@@ -62,22 +62,23 @@ footer{padding-block:52px;flex-wrap:wrap}footer a{color:#272727}
 <div><h2>Куда уходят токены?</h2>
 <p>Сравните день, неделю, 30 дней или всю историю. Смотрите входящие и исходящие токены, долю кеша, число запросов и время задач.</p>
 <div class="tabs" aria-label="Screenshot preview"><button id="dark" aria-pressed="true">Графит · EN</button><button id="gradient" aria-pressed="false">Градиент · RU</button></div></div></section>
+<section class="split"><div><h2>Профили CLI в Windows и Linux</h2><p>Установите официальный Codex CLI так, чтобы команда codex была доступна в PATH, и перезапустите Lens. Нажмите «Добавить аккаунт», войдите, затем нажмите «Выбрать» и «Открыть CLI». У каждого профиля своя история. Выбор действует только для новых терминалов из Lens. Codex Desktop и открытые сеансы останутся на прежнем аккаунте. Для Linux нужен x-terminal-emulator или xterm.</p></div><figure><a href="screenshots/profiles.png"><img class="preview" loading="lazy" src="screenshots/profiles.png" alt="Профили CLI в Windows и Linux"></a><figcaption>Тестовые профили · Меню и напоминания доступны на Mac</figcaption></figure></section>
 <section id="install"><h2>Скачать Codex Usage Lens</h2>
-<p>Версия 1.1.0 · Бесплатно · Python не нужен</p>
+<p>Версия 2.0.0 · Бесплатно · Python не нужен</p>
 <div class="downloads">
 <article><h3>macOS</h3><small>14+ · Apple Silicon + Intel</small>
 <p>Менеджер аккаунтов и статистика. Закройте старую версию и перетащите приложение в «Программы».</p>
-<a class="btn primary" href="https://github.com/ituk06/codex-usage-lens/releases/download/v1.1.0/Codex-Usage-Lens-macOS-universal.dmg">Скачать DMG ↓</a></article>
+<a class="btn primary" href="https://github.com/ituk06/codex-usage-lens/releases/download/v2.0.0/Codex-Usage-Lens-macOS-universal.dmg">Скачать DMG ↓</a></article>
 <article><h3>Windows</h3><small>Windows 10 / 11 · x64</small>
-<p>Только статистика. Откройте установщик и запустите Codex Usage Lens из меню «Пуск».</p>
-<a class="btn primary" href="https://github.com/ituk06/codex-usage-lens/releases/download/v1.1.0/Codex-Usage-Lens-Windows-x64.exe">Скачать EXE ↓</a></article>
+<p>Статистика, профили CLI и лимиты. Откройте установщик и запустите Codex Usage Lens из меню «Пуск».</p>
+<a class="btn primary" href="https://github.com/ituk06/codex-usage-lens/releases/download/v2.0.0/Codex-Usage-Lens-Windows-x64.exe">Скачать EXE ↓</a></article>
 <article><h3>Linux</h3><small>Ubuntu / Debian · x64 + ARM64</small>
-<p>Только статистика. Откройте пакет в менеджере приложений.</p>
-<a class="btn primary" href="https://github.com/ituk06/codex-usage-lens/releases/download/v1.1.0/Codex-Usage-Lens-Linux-amd64.deb">DEB · x64 ↓</a>
-<a class="btn" href="https://github.com/ituk06/codex-usage-lens/releases/download/v1.1.0/Codex-Usage-Lens-Linux-arm64.deb">DEB · ARM64 ↓</a></article></div>
+<p>Статистика, профили CLI и лимиты. Откройте пакет в менеджере приложений.</p>
+<a class="btn primary" href="https://github.com/ituk06/codex-usage-lens/releases/download/v2.0.0/Codex-Usage-Lens-Linux-amd64.deb">DEB · x64 ↓</a>
+<a class="btn" href="https://github.com/ituk06/codex-usage-lens/releases/download/v2.0.0/Codex-Usage-Lens-Linux-arm64.deb">DEB · ARM64 ↓</a></article></div>
 <small>Сборка Mac не прошла нотариализацию Apple. Установщик Windows не подписан и не проверен на Windows. Возможны предупреждения при запуске.</small>
-<div class="actions"><a href="https://github.com/ituk06/codex-usage-lens/releases/download/v1.1.0/SHA256SUMS">SHA-256 ↗</a><a href="https://github.com/ituk06/codex-usage-lens/releases/tag/v1.1.0">О релизе ↗</a></div></section>
-<details><summary>Как проверить пятичасовой лимит Codex?</summary><p>На Mac откройте меню Codex Usage Lens. Рядом с аккаунтом видны остаток, время сброса и обратный отсчёт, если тариф предоставляет пятичасовой лимит. В установщиках Windows и Linux доступна только статистика токенов.</p></details>
+<div class="actions"><a href="https://github.com/ituk06/codex-usage-lens/releases/download/v2.0.0/SHA256SUMS">SHA-256 ↗</a><a href="https://github.com/ituk06/codex-usage-lens/releases/tag/v2.0.0">О релизе ↗</a></div></section>
+<details><summary>Как проверить пятичасовой лимит Codex?</summary><p>На Mac откройте меню Codex Usage Lens. Рядом с аккаунтом видны остаток, время сброса и обратный отсчёт, если тариф предоставляет пятичасовой лимит. В Windows и Linux откройте «Аккаунты CLI» и нажмите «Обновить».</p></details>
 <details><summary>Где хранятся данные?</summary><p>Просмотрщик читает локальные журналы Codex и показывает статистику через 127.0.0.1. Не делитесь локальной ссылкой. Эта страница показывает только скриншоты.</p></details>
 <details><summary>Как расход привязывается к аккаунту?</summary><p>Приложение для Mac записывает смену профиля. Если записи нет, используется создатель чата. При смене аккаунта внутри старого чата возможны неточности. Время параллельных задач суммируется.</p></details>
 <section id="guides"><h2>Руководства по Codex</h2><a href="codex-token-usage-tracker-ru.html">Сколько токенов Codex уходит на каждый проект? ↗</a><a href="codex-5-hour-limit-reset-ru.html">Когда обновится лимит Codex на 5 часов? ↗</a><a href="codex-account-switcher-mac-ru.html">Как переключаться между аккаунтами Codex на Mac? ↗</a></section>

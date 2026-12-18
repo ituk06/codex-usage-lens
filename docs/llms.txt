@@ -10,3 +10,11 @@
 The macOS 14+ universal DMG includes the account switcher, five-hour reset countdown and dashboard. The Windows x64 EXE and Debian/Ubuntu amd64 and arm64 DEBs are dashboard-only. No Python installation is needed for these four packages. The optional portable ZIP requires Python.
 
 The dashboard reads local Codex logs. It aggregates token counts, turns, chats and task duration by account, project and model. Older chats can be misattributed when the active account changed without a switch log. Cached input and reasoning output are included in totals. Task time can overlap across parallel tasks.
+
+## Guides
+- [Codex token usage tracker by project and model](https://ituk06.github.io/codex-usage-lens/codex-token-usage-tracker.html)
+- [Codex 5-hour limit reset time and weekly quota](https://ituk06.github.io/codex-usage-lens/codex-5-hour-limit-reset.html)
+- [Codex account switcher for macOS](https://ituk06.github.io/codex-usage-lens/codex-account-switcher-mac.html)
+- [Расход токенов Codex по проектам и моделям](https://ituk06.github.io/codex-usage-lens/codex-token-usage-tracker-ru.html)
+- [Пятичасовой лимит Codex и время сброса](https://ituk06.github.io/codex-usage-lens/codex-5-hour-limit-reset-ru.html)
+- [Переключение аккаунтов Codex на Mac](https://ituk06.github.io/codex-usage-lens/codex-account-switcher-mac-ru.html)

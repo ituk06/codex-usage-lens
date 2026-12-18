@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Codex token usage tracker by project and model | Codex Usage Lens</title>
+<meta name="description" content="Compare Codex token usage by project, model and account on macOS, Windows or Linux. Learn how to read cached input and reasoning tokens.">
+<link rel="canonical" href="https://ituk06.github.io/codex-usage-lens/codex-token-usage-tracker.html">
+<link rel="alternate" hreflang="en" href="https://ituk06.github.io/codex-usage-lens/codex-token-usage-tracker.html"><link rel="alternate" hreflang="ru" href="https://ituk06.github.io/codex-usage-lens/codex-token-usage-tracker-ru.html"><link rel="alternate" hreflang="x-default" href="https://ituk06.github.io/codex-usage-lens/codex-token-usage-tracker.html">
+<meta property="og:type" content="article"><meta property="og:url" content="https://ituk06.github.io/codex-usage-lens/codex-token-usage-tracker.html">
+<meta property="og:title" content="How many tokens did your Codex projects use?"><meta property="og:description" content="Compare Codex token usage by project, model and account on macOS, Windows or Linux. Learn how to read cached input and reasoning tokens.">
+<meta property="og:image" content="https://ituk06.github.io/codex-usage-lens/screenshots/en.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="guides.css"><link rel="icon" href="lens.svg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "How many tokens did your Codex projects use?", "description": "Compare Codex token usage by project, model and account on macOS, Windows or Linux. Learn how to read cached input and reasoning tokens.", "inLanguage": "en", "mainEntityOfPage": "https://ituk06.github.io/codex-usage-lens/codex-token-usage-tracker.html", "image": "https://ituk06.github.io/codex-usage-lens/screenshots/en.png", "author": {"@type": "Person", "name": "ituk06", "url": "https://github.com/ituk06"}}</script>
+</head><body>
+<header><a class="brand" href="./"><img src="lens.svg" width="36" alt="">Codex Usage Lens</a><nav><a href="./#guides">Guides</a><a href="codex-token-usage-tracker-ru.html" lang="ru">RU</a></nav></header>
+<main><div class="hero"><div><a class="tag" href="./#guides">Codex guides</a>
+<h1>How many tokens did your Codex projects use?</h1><p>Open Statistics, select a date range and choose <strong>Projects</strong>. The table ranks projects by total tokens. Select an account to see just its activity.</p>
+<a class="button" href="./#install">Choose your download ↓</a></div>
+<figure><a href="screenshots/en.png"><img src="screenshots/en.png" alt="Codex token usage tracker by project and model"></a><figcaption>Anonymized local history</figcaption></figure></div>
+<article><h2>Find the project using the most tokens</h2>
+<ol><li>On Mac, choose <strong>Statistics</strong> in the menu bar app. On Windows or Linux, launch Codex Usage Lens to open the local dashboard in your browser.</li>
+<li>Choose <strong>7 days</strong> for recent activity or <strong>All time</strong> for all available local history. Use the same period for every comparison.</li>
+<li>Choose <strong>Projects</strong> and read the first row. The Share column uses the total for your current filters. Switch to <strong>Models</strong> to see a separate breakdown for that period.</li></ol>
+<h2>How to count cached tokens</h2><aside><strong>Example</strong><br>80,000 input tokens + 4,000 output tokens = 84,000 total. If 60,000 input tokens came from cache and 1,000 output tokens were reasoning, the total is still 84,000.</aside>
+<p>Cached input and reasoning are subsets of the two main counters. The dashboard reads changes in cumulative session totals so repeated snapshots do not count twice.</p>
+<h2>Why can numbers differ from your account?</h2>
+<p>Lens reads local session files. A conversation stored only on another computer will be missing. The portable viewer uses <code>CODEX_HOME</code> or defaults to <code>~/.codex</code>. Project names come from the working directory, so folders with the same final name can appear together.</p>
+<p>Token totals describe recorded activity. They do not predict the remaining percentage of a subscription limit or your invoice.</p></article>
+<div class="related"><h2>Related guides</h2><a href="codex-5-hour-limit-reset.html">When does your Codex 5-hour limit reset? ↗</a><a href="codex-account-switcher-mac.html">How to switch Codex accounts on Mac ↗</a></div></main>
+<footer><span>Independent project · Unaffiliated with OpenAI</span><a href="https://github.com/ituk06/codex-usage-lens">GitHub ↗</a></footer>
+</body></html>

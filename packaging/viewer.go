@@ -216,8 +216,10 @@ func main() {
 		base = filepath.Join(home, "Library", "Application Support")
 	}
 	store := filepath.Join(base, "Codex Account Switcher")
+	mgr := manager{root: root, dir: filepath.Join(base, "Codex Usage Lens")}
+	page = bytes.Replace(page, []byte("</html>"), append(panel, []byte("</html>")...), 1)
 	if len(os.Args) > 1 && os.Args[1] == "--check" {
-		r := scan(root, store)
+		r := mgr.dashboard(store)
 		var n int64
 		for _, e := range r.Events {
 			n += e.Tokens
@@ -237,7 +239,7 @@ func main() {
 	var lock sync.Mutex
 	server := http.Server{ReadHeaderTimeout: 5 * time.Second, IdleTimeout: 30 * time.Second}
 	server.Handler = http.HandlerFunc(func(w http.ResponseWriter, q *http.Request) {
-		if q.Host != host || q.Method != "GET" || (q.URL.Path != path && q.URL.Path != path+"data") {
+		if q.Host != host || (q.URL.Path != path+"profiles" && (q.Method != "GET" || (q.URL.Path != path && q.URL.Path != path+"data"))) {
 			http.NotFound(w, q)
 			return
 		}
@@ -245,6 +247,10 @@ func main() {
 		w.Header().Set("X-Frame-Options", "DENY")
 		w.Header().Set("Referrer-Policy", "no-referrer")
 		last.Store(time.Now().Unix())
+		if q.URL.Path == path+"profiles" {
+			mgr.handle(w, q)
+			return
+		}
 		if q.URL.Path == path {
 			w.Header().Set("Content-Type", "text/html; charset=utf-8")
 			w.Write(page)
@@ -253,7 +259,7 @@ func main() {
 		lock.Lock()
 		defer lock.Unlock()
 		w.Header().Set("Content-Type", "application/json")
-		json.NewEncoder(w).Encode(scan(root, store))
+		json.NewEncoder(w).Encode(mgr.dashboard(store))
 	})
 	go func() {
 		for range time.Tick(time.Minute) {

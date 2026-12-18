@@ -9,14 +9,14 @@ for arch in amd64 arm64; do
  cp LICENSE "$root/usr/share/doc/codex-usage-lens/copyright"
  cat > "$root/DEBIAN/control" <<CONTROL
 Package: codex-usage-lens
-Version: 1.1.0
+Version: 2.0.0
 Architecture: $arch
 Maintainer: ituk06 <125300866+ituk06@users.noreply.github.com>
 Section: utils
 Priority: optional
 Depends: xdg-utils
 Homepage: https://ituk06.github.io/codex-usage-lens/
-Description: Local Codex usage dashboard in your default web browser
+Description: Local Codex CLI profile manager and usage dashboard
 CONTROL
  cat > "$root/usr/share/applications/codex-usage-lens.desktop" <<DESKTOP
 [Desktop Entry]

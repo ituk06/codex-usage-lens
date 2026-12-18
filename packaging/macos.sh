@@ -8,6 +8,8 @@ mkdir -p "$dir/disk" .build/lens
 app="$dir/disk/Codex Usage Lens.app"
 cp -RX "$src" "$app"
 plist="$app/Contents/Info.plist"
+plutil -replace CFBundleVersion -string "2.0.0" "$plist"
+plutil -replace CFBundleShortVersionString -string "2.0.0" "$plist"
 plutil -replace CFBundleName -string "Codex Usage Lens" "$plist"
 plutil -replace CFBundleDisplayName -string "Codex Usage Lens" "$plist"
 plutil -replace SUEnableAutomaticChecks -bool false "$plist"

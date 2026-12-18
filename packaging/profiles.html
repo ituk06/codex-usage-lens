@@ -1,0 +1,102 @@
+<style>
+#profiles{margin:18px 0;padding:16px;border:1px solid #ffffff25;background:#1f2423;border-radius:20px}
+#profiles .toolbar,#profiles .actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#profiles .toolbar strong{margin:0 auto 0 0;font-size:17px}
+#profiles button{padding:7px 12px;border-radius:22px}
+#profiles button:disabled{opacity:.55;cursor:progress}
+#profiles .go{color:#052e23;background:#94ebce}
+#profiles .account{display:grid;grid-template-columns: minmax(150px,1fr) minmax(210px,1.3fr) auto;gap:16px;align-items:center;padding:15px 10px;border-top:1px solid #ffffff18}
+#profiles .identity{overflow-wrap:anywhere;font-weight:600}
+#profiles .identity small{display:block;font-weight:400;margin-top:3px}
+#profiles .active .identity{color:#80edc8}
+#profiles .limit{display:grid;grid-template-columns:32px 1fr 40px;gap:5px;align-items:center;font-size:12px}
+#profiles progress{width:100%;height:8px;accent-color:#58d4ae}
+#profiles .limit small{grid-column:2/4;font-size:11px;margin-bottom:4px}
+#profiles a{color:#9fe8d2}
+#profiles summary{cursor:pointer;color:#ddd}
+#profiles .bad{color:#ffd093}
+@media(max-width:850px){#profiles .account{grid-template-columns:1fr;gap:8px}}
+</style>
+<script>
+(()=>{
+const box=document.createElement('div');box.id='profiles';document.querySelector('header').after(box);
+const toolbar=add(box,'div');toolbar.className='toolbar';
+const heading=add(toolbar,'strong'),refresh=add(toolbar,'button'),plus=add(toolbar,'button');
+plus.className='go';
+const hint=add(box,'p'),msg=add(box,'p'),list=add(box,'div'),history=add(box,'details');
+msg.setAttribute('role','status');
+const labels={
+es:"Cuentas CLI|Añadir cuenta|Actualizar|Cambiar|Abrir CLI|Renombrar|Historial de cambios|Nombre del perfil|Esperando inicio de sesión…|Consultando límites…|Seleccionada|Sin datos nuevos|Reinicio pendiente|Completo|Renovado|La selección solo afecta a nuevas sesiones desde Lens. Desktop y terminales abiertos no cambian.|Instala Codex CLI y reinicia Lens.|Inicia sesión con Codex CLI.|No se pudo abrir la terminal.|Inténtalo de nuevo o reinicia Lens.",
+fr:"Comptes CLI|Ajouter|Actualiser|Choisir|Ouvrir CLI|Renommer|Historique des changements|Nom du profil|Connexion en attente…|Vérification des limites…|Sélectionné|Données anciennes|En attente|Plein|Renouvelé|Seules les nouvelles sessions Lens utilisent ce profil. Desktop et les terminaux ouverts restent inchangés.|Installez Codex CLI et relancez Lens.|Connectez-vous avec Codex CLI.|Terminal indisponible.|Réessayez ou relancez Lens.",
+de:"CLI-Konten|Hinzufügen|Aktualisieren|Wechseln|CLI öffnen|Umbenennen|Kontowechsel|Profilname|Anmeldung läuft…|Limits werden geprüft…|Ausgewählt|Keine neuen Daten|Ausstehend|Voll|Erneuert|Nur neue Lens-Sitzungen nutzen dieses Profil. Desktop und offene Terminals bleiben unverändert.|Codex CLI installieren und Lens neu starten.|Zuerst bei Codex CLI anmelden.|Terminal nicht verfügbar.|Erneut versuchen oder Lens neu starten.",
+it:"Account CLI|Aggiungi|Aggiorna|Cambia|Apri CLI|Rinomina|Cronologia cambi|Nome profilo|Attesa accesso…|Verifica limiti…|Selezionato|Dati non aggiornati|In attesa|Pieno|Rinnovato|Solo le nuove sessioni Lens usano il profilo. Desktop e terminali aperti restano invariati.|Installa Codex CLI e riavvia Lens.|Accedi con Codex CLI.|Terminale non disponibile.|Riprova o riavvia Lens.",
+pt:"Contas CLI|Adicionar|Atualizar|Trocar|Abrir CLI|Renomear|Histórico de trocas|Nome do perfil|Aguardando login…|Verificando limites…|Selecionado|Sem dados novos|Pendente|Completo|Renovado|Apenas novas sessões do Lens usam o perfil. Desktop e terminais abertos não mudam.|Instale Codex CLI e reinicie Lens.|Entre pelo Codex CLI.|Terminal indisponível.|Tente novamente ou reinicie Lens.",
+zh:"CLI 账户|添加账户|刷新|切换|打开 CLI|重命名|切换历史|配置名称|等待浏览器登录…|正在检查额度…|已选择|无新数据|等待重置|已满|已重置|仅从 Lens 启动的新会话使用所选账户。桌面应用和已有终端不受影响。|请安装 Codex CLI 并重启 Lens。|请先登录 Codex CLI。|无法打开终端。|请重试或重启 Lens。",
+ja:"CLI アカウント|追加|更新|切替|CLI を開く|名前変更|切替履歴|名前|ログイン待機中…|確認中…|選択中|最新情報なし|更新待ち|残量100%|更新済み|Lens からの新規セッションにのみ適用されます。デスクトップと既存の端末には影響しません。|Codex CLI を導入して再起動してください。|Codex CLI にログインしてください。|端末を開けません。|再試行してください。",
+ko:"CLI 계정|계정 추가|새로고침|전환|CLI 열기|이름 변경|전환 기록|이름|로그인 대기 중…|한도 확인 중…|선택됨|새 데이터 없음|갱신 대기|가득 참|갱신됨|Lens에서 시작한 새 세션에만 적용됩니다. 기존 터미널과 데스크톱은 유지됩니다.|Codex CLI 설치 후 Lens를 다시 시작하세요.|Codex CLI에 로그인하세요.|터미널을 열 수 없습니다.|다시 시도하세요.",
+hi:"CLI खाते|खाता जोड़ें|रीफ़्रेश|बदलें|CLI खोलें|नाम बदलें|इतिहास|प्रोफ़ाइल नाम|लॉगिन की प्रतीक्षा…|सीमा जाँच…|चयनित|नया डेटा नहीं|प्रतीक्षा|पूरा|अपडेट हुआ|केवल नए Lens सत्र बदलते हैं। Desktop और खुले टर्मिनल नहीं बदलते।|Codex CLI स्थापित कर Lens फिर खोलें।|Codex CLI में लॉगिन करें।|टर्मिनल उपलब्ध नहीं।|फिर कोशिश करें।",
+ar:"حسابات CLI|إضافة حساب|تحديث|تبديل|فتح CLI|تسمية|سجل التبديل|الاسم|بانتظار الدخول…|فحص الحدود…|محدد|لا بيانات جديدة|قيد الانتظار|كامل|تم التجديد|ينطبق الاختيار على جلسات Lens الجديدة فقط ولا يغير سطح المكتب أو الطرفيات المفتوحة.|ثبّت Codex CLI وأعد تشغيل Lens.|سجّل الدخول عبر Codex CLI.|تعذر فتح الطرفية.|حاول مجددًا.",
+
+en:'CLI accounts|Add account|Refresh|Switch|Open CLI|Rename|Switch history|Name this profile|Waiting for browser sign-in…|Checking limits…|Selected|No fresh data|Reset pending|Full|Reset|New sessions launched here use the selected profile. Desktop and existing terminals stay unchanged.|Install Codex CLI and restart Lens.|Sign in with Codex CLI first.|Could not open a terminal.|Try again or restart Lens.',
+ru:'Аккаунты CLI|Добавить аккаунт|Обновить|Выбрать|Открыть CLI|Название|История переключений|Название профиля|Ждём входа через браузер…|Проверяем лимиты…|Выбран|Нет свежих данных|Ждём сброса|Полный|Обновлён|Выбор действует для новых сеансов из Lens. Desktop и открытые терминалы не изменятся.|Установите Codex CLI и перезапустите Lens.|Сначала войдите через Codex CLI.|Не удалось открыть терминал.|Повторите попытку или перезапустите Lens.'
+};
+const tr=()=> (labels[lang]||labels.en).split('|');
+let state,pending=false,deadline=0;
+function button(p,title,fn,style=''){const b=add(p,'button',title);b.className=style;b.onclick=fn;return b}
+function drawProfiles(){
+ const t=tr();heading.textContent=t[0];refresh.textContent='↻ '+t[2];plus.textContent='+ '+t[1];hint.textContent=t[15];
+ if(!state)return;
+ list.replaceChildren();history.replaceChildren();deadline=Infinity;
+ const now=Date.now()/1000;
+ if(!state.Available){hint.textContent=t[16]+' ';const a=add(hint,'a','Codex CLI ↗');a.href='https://developers.openai.com/codex/cli/';a.rel='noreferrer';a.target='_blank'}
+ for(const p of state.Items){
+ const row=add(list,'div'),active=p.ID===state.Active;
+ row.className='account'+(active?' active':'');
+ const who=add(row,'div',(active?'● ':'')+p.Name);who.className='identity';
+ if(p.Email)add(who,'small',p.Email);
+ if(active)add(who,'small',t[10]);
+ const quota=add(row,'div');
+ if(p.Stale||!state.Available)add(quota,'small',t[11]).className='bad';
+ for(const [w,label] of [[p.Five,'5h'],[p.Week,'7d']]){
+ if(!w)continue;
+ const l=add(quota,'div');l.className='limit';
+ const left=Math.round(100-w.usedPercent),min=Math.ceil((w.resetsAt-now)/60);
+ add(l,'span',label);
+ const bar=add(l,'progress');bar.max=100;bar.value=min>0?left:0;bar.setAttribute('aria-label',label);
+ add(l,'span',min>0?left+'%':'—');
+ if(min<=0){add(l,'small',t[12]).className='bad';continue}
+ deadline=Math.min(deadline,w.resetsAt);
+ const date=new Date(w.resetsAt*1000),clock=date.toLocaleTimeString(lang,{hour:'2-digit',minute:'2-digit'});
+ const when=label==='5h'?clock+' ('+Math.floor(min/60)+':'+String(min%60).padStart(2,'0')+')':date.toLocaleDateString(lang)+' '+clock;
+ add(l,'small',(p.Stale?'':p.Renewed===w.resetsAt?'✓ '+t[14]+' ':left===100?'✓ '+t[13]+' ':'')+'↻ '+when)
+ }
+ const controls=add(row,'div');controls.className='actions';
+ if(!active)button(controls,t[3],()=>run('select',p.ID));
+ else button(controls,t[4],()=>run('launch',p.ID),'go');
+ button(controls,t[5],()=>{const n=prompt(t[7],p.Name);if(n?.trim())run('rename',p.ID,n)})
+ }
+ const changes=state.History||[];add(history,'summary',t[6]+' · '+changes.length);
+ for(const h of changes.slice(-20).reverse())add(history,'p',new Date(h.At*1000).toLocaleString(lang)+' · '+state.Items.find(x=>x.ID===h.ID)?.Name);
+ box.querySelectorAll('button').forEach(b=>b.disabled=pending||!state.Available)
+}
+async function run(action,ID='',Name=''){
+ if(pending)return;
+ pending=true;const t=tr();msg.textContent=action==='add'?t[8]:t[9];box.querySelectorAll('button').forEach(b=>b.disabled=true);
+ try{
+ const res=await fetch('profiles',{method:'POST',headers:{'X-Lens':'2','Content-Type':'application/json'},body:JSON.stringify({Action:action,ID,Name})});
+ if(!res.ok)throw Error(res.status===401?t[17]:res.status===502?t[18]:t[19]);
+ state=await res.json();msg.textContent='';
+ if(['add','rename'].includes(action))await reloadData()
+ }catch(e){msg.textContent=e.message}
+ finally{pending=false;drawProfiles()}
+}
+plus.onclick=()=>{const n=prompt(tr()[7]);if(n?.trim())run('add','',n)};
+refresh.onclick=()=>run('refresh');
+$('language').addEventListener('change',()=>queueMicrotask(drawProfiles));
+new MutationObserver(drawProfiles).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+drawProfiles();
+run('list').then(()=>{if(state?.Available)run('refresh')});
+setInterval(()=>{if(!pending&&state?.Available){if(Date.now()/1000>=deadline)run('refresh');else drawProfiles()}},30000);
+setInterval(()=>{if(state?.Available)run('refresh')},300000)
+})();
+</script>

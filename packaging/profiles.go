@@ -30,17 +30,20 @@ type window struct {
 }
 type bucket struct{ Primary, Secondary *window }
 type profile struct {
-	ID, Name, Email string
-	Five, Week      *window
-	Checked         int64
-	Stale           bool
-	Renewed         int64
+	Previous, Warned [2]int64
+	ID, Name, Email  string
+	Five, Week       *window
+	Checked          int64
+	Stale            bool
+	Renewed          int64
 }
 type change struct {
 	At int64
 	ID string
 }
 type profiles struct {
+	Threshold int
+	Russian   bool
 	Items     []profile
 	Active    string
 	History   []change
@@ -49,6 +52,8 @@ type profiles struct {
 type manager struct {
 	sync.Mutex
 	dir, root string
+	stop      chan struct{}
+	changed   chan struct{}
 }
 
 var validID = regexp.MustCompile("^[A-Za-z0-9_-]{20,64}$")
@@ -114,6 +119,10 @@ func command(ctx context.Context, home string, args ...string) (*exec.Cmd, error
 		return nil, e
 	}
 	c := exec.CommandContext(ctx, exe, append(prefix, args...)...)
+	profileEnv(c, home)
+	return c, nil
+}
+func profileEnv(c *exec.Cmd, home string) {
 	c.Dir, _ = os.UserHomeDir()
 	for _, v := range os.Environ() {
 		key, _, _ := strings.Cut(v, "=")
@@ -124,7 +133,6 @@ func command(ctx context.Context, home string, args ...string) (*exec.Cmd, error
 		c.Env = append(c.Env, v)
 	}
 	c.Env = append(c.Env, "CODEX_HOME="+home)
-	return c, nil
 }
 func launch(home string) error {
 	c, e := command(context.Background(), home)
@@ -213,7 +221,7 @@ func refresh(home string, p *profile) bool {
 		}
 		return false
 	}
-	if !request(1, "initialize", map[string]any{"clientInfo": map[string]string{"name": "codex_usage_lens", "version": "2.0.0"}}, new(any)) {
+	if !request(1, "initialize", map[string]any{"clientInfo": map[string]string{"name": "codex_usage_lens", "version": "2.1.0"}}, new(any)) {
 		return false
 	}
 	send.Encode(map[string]string{"method": "initialized"})
@@ -223,6 +231,8 @@ func refresh(home string, p *profile) bool {
 	}
 	if p.Email != info.Account.Email {
 		p.Email = info.Account.Email
+		p.Warned = [2]int64{}
+		p.Previous = [2]int64{}
 		p.Five = nil
 		p.Week = nil
 		p.Renewed = 0
@@ -241,9 +251,7 @@ func refresh(home string, p *profile) bool {
 	return true
 }
 func (m *manager) dashboard(store string) result {
-	m.Lock()
 	s, err := m.load()
-	m.Unlock()
 	r := scan(m.root, store)
 	if err != nil {
 		return r
@@ -274,16 +282,30 @@ func (m *manager) handle(w http.ResponseWriter, q *http.Request) {
 		http.Error(w, "Forbidden", 403)
 		return
 	}
-	var input struct{ Action, ID, Name string }
+	var input struct {
+		Action, ID, Name string
+		Threshold        int
+		Russian          bool
+	}
 	if json.NewDecoder(io.LimitReader(q.Body, 2048)).Decode(&input) != nil {
 		http.Error(w, "Invalid input", 400)
 		return
 	}
-	if !m.TryLock() {
-		http.Error(w, "Busy", 409)
+	if input.Action == "quit" && m.stop != nil {
+		json.NewEncoder(w).Encode(struct{}{})
+		select {
+		case m.stop <- struct{}{}:
+		default:
+		}
 		return
 	}
-	defer m.Unlock()
+	if input.Action != "list" {
+		if !m.TryLock() {
+			http.Error(w, "Busy", 409)
+			return
+		}
+		defer m.Unlock()
+	}
 	s, err := m.load()
 	if err != nil {
 		http.Error(w, "Storage", 500)
@@ -332,7 +354,16 @@ func (m *manager) handle(w http.ResponseWriter, q *http.Request) {
 			}
 			refresh(m.home(s.Items[i].ID), &s.Items[i])
 		}
-	case "select", "launch", "rename":
+	case "settings":
+		switch input.Threshold {
+		case 0, 5, 10, 20, 30:
+		default:
+			http.Error(w, "Threshold", 400)
+			return
+		}
+		s.Threshold = input.Threshold
+		s.Russian = input.Russian
+	case "select", "launch", "desktop", "rename":
 		if target == nil {
 			http.Error(w, "Profile", 404)
 			return
@@ -348,6 +379,10 @@ func (m *manager) handle(w http.ResponseWriter, q *http.Request) {
 				http.Error(w, "Login", 401)
 				return
 			}
+			if input.Action == "desktop" && desktop(m.home(target.ID)) != nil {
+				http.Error(w, "Desktop", 503)
+				return
+			}
 			if input.Action == "launch" && launch(m.home(target.ID)) != nil {
 				http.Error(w, "Terminal", 502)
 				return
@@ -361,9 +396,13 @@ func (m *manager) handle(w http.ResponseWriter, q *http.Request) {
 		http.Error(w, "Unknown", 400)
 		return
 	}
-	if m.save(s) != nil {
+	if m.persist(s) != nil {
 		http.Error(w, "Storage", 500)
 		return
+	}
+	select {
+	case m.changed <- struct{}{}:
+	default:
 	}
 	json.NewEncoder(w).Encode(s)
 }

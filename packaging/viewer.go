@@ -263,14 +263,21 @@ func main() {
 	})
 	go func() {
 		for range time.Tick(time.Minute) {
-			if time.Now().Unix()-last.Load() >= 1800 {
+			if len(os.Args) > 1 && os.Args[1] == "--no-browser" && time.Now().Unix()-last.Load() >= 1800 {
 				server.Close()
 				return
 			}
 		}
 	}()
 	fmt.Println(url)
-	if len(os.Args) < 2 || os.Args[1] != "--no-browser" {
+	if len(os.Args) > 1 && os.Args[1] == "--no-browser" {
+		server.Serve(ln)
+		return
+	}
+	mgr.stop = make(chan struct{}, 1)
+	mgr.changed = make(chan struct{}, 1)
+	go server.Serve(ln)
+	tray(&mgr, func() {
 		var c *exec.Cmd
 		switch runtime.GOOS {
 		case "windows":
@@ -285,6 +292,5 @@ func main() {
 				fmt.Fprintln(os.Stderr, err)
 			}
 		}()
-	}
-	server.Serve(ln)
+	}, func() { server.Close() })
 }

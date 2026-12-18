@@ -21,8 +21,18 @@
 (()=>{
 const box=document.createElement('div');box.id='profiles';document.querySelector('header').after(box);
 const toolbar=add(box,'div');toolbar.className='toolbar';
+const alertLabel=add(toolbar,'label'),caption=add(alertLabel,'span'),level=add(alertLabel,'select');
+for(const n of [0,5,10,20,30])level.add(new Option(n+'%',n));
+level.onchange=()=>run('settings');
 const heading=add(toolbar,'strong'),refresh=add(toolbar,'button'),plus=add(toolbar,'button');
+toolbar.prepend(heading);
 plus.className='go';
+const quit=add(toolbar,'button');
+quit.onclick=async()=>{
+ if(!confirm(lang==='ru'?'Закрыть Lens и остановить напоминания?':'Quit Lens and stop reminders?'))return;
+ const r=await fetch('profiles',{method:'POST',headers:{'X-Lens':'2','Content-Type':'application/json'},body:JSON.stringify({Action:'quit'})});
+ if(r.ok){state=null;document.body.textContent=lang==='ru'?'Lens закрыт. Вкладку можно закрыть.':'Lens stopped. You can close this tab.'}
+};
 const hint=add(box,'p'),msg=add(box,'p'),list=add(box,'div'),history=add(box,'details');
 msg.setAttribute('role','status');
 const labels={
@@ -37,14 +47,18 @@ ko:"CLI 계정|계정 추가|새로고침|전환|CLI 열기|이름 변경|전환
 hi:"CLI खाते|खाता जोड़ें|रीफ़्रेश|बदलें|CLI खोलें|नाम बदलें|इतिहास|प्रोफ़ाइल नाम|लॉगिन की प्रतीक्षा…|सीमा जाँच…|चयनित|नया डेटा नहीं|प्रतीक्षा|पूरा|अपडेट हुआ|केवल नए Lens सत्र बदलते हैं। Desktop और खुले टर्मिनल नहीं बदलते।|Codex CLI स्थापित कर Lens फिर खोलें।|Codex CLI में लॉगिन करें।|टर्मिनल उपलब्ध नहीं।|फिर कोशिश करें।",
 ar:"حسابات CLI|إضافة حساب|تحديث|تبديل|فتح CLI|تسمية|سجل التبديل|الاسم|بانتظار الدخول…|فحص الحدود…|محدد|لا بيانات جديدة|قيد الانتظار|كامل|تم التجديد|ينطبق الاختيار على جلسات Lens الجديدة فقط ولا يغير سطح المكتب أو الطرفيات المفتوحة.|ثبّت Codex CLI وأعد تشغيل Lens.|سجّل الدخول عبر Codex CLI.|تعذر فتح الطرفية.|حاول مجددًا.",
 
-en:'CLI accounts|Add account|Refresh|Switch|Open CLI|Rename|Switch history|Name this profile|Waiting for browser sign-in…|Checking limits…|Selected|No fresh data|Reset pending|Full|Reset|New sessions launched here use the selected profile. Desktop and existing terminals stay unchanged.|Install Codex CLI and restart Lens.|Sign in with Codex CLI first.|Could not open a terminal.|Try again or restart Lens.',
-ru:'Аккаунты CLI|Добавить аккаунт|Обновить|Выбрать|Открыть CLI|Название|История переключений|Название профиля|Ждём входа через браузер…|Проверяем лимиты…|Выбран|Нет свежих данных|Ждём сброса|Полный|Обновлён|Выбор действует для новых сеансов из Lens. Desktop и открытые терминалы не изменятся.|Установите Codex CLI и перезапустите Lens.|Сначала войдите через Codex CLI.|Не удалось открыть терминал.|Повторите попытку или перезапустите Lens.'
+en:'CLI accounts|Add account|Refresh|Switch|Open CLI|Rename|Switch history|Name this profile|Waiting for browser sign-in…|Checking limits…|Selected|No fresh data|Reset pending|Full|Reset|New sessions launched here use the selected profile. Switch leaves Desktop and existing terminals unchanged. Use Desktop ↗ after quitting the app.|Install Codex CLI and restart Lens.|Sign in with Codex CLI first.|Could not open a terminal.|Try again or restart Lens.',
+ru:'Аккаунты CLI|Добавить аккаунт|Обновить|Выбрать|Открыть CLI|Название|История переключений|Название профиля|Ждём входа через браузер…|Проверяем лимиты…|Выбран|Нет свежих данных|Ждём сброса|Полный|Обновлён|Выбор действует для новых сеансов из Lens. Для запуска Desktop сначала закройте приложение, затем нажмите Desktop ↗.|Установите Codex CLI и перезапустите Lens.|Сначала войдите через Codex CLI.|Не удалось открыть терминал.|Повторите попытку или перезапустите Lens.'
 };
 const tr=()=> (labels[lang]||labels.en).split('|');
 let state,pending=false,deadline=0;
 function button(p,title,fn,style=''){const b=add(p,'button',title);b.className=style;b.onclick=fn;return b}
 function drawProfiles(){
- const t=tr();heading.textContent=t[0];refresh.textContent='↻ '+t[2];plus.textContent='+ '+t[1];hint.textContent=t[15];
+ quit.textContent=lang==="ru"?"Выйти":"Quit";const t=tr();heading.textContent=t[0];refresh.textContent='↻ '+t[2];plus.textContent='+ '+t[1];hint.textContent=t[15];
+ caption.textContent=lang==='ru'?'Напоминания · сброс и остаток ≤ ':'Reminders · reset and balance ≤ ';
+ level.options[0].textContent=lang==='ru'?'Выкл.':'Off';
+ level.disabled=pending||!state;
+ level.value=state?.Threshold||0;
  if(!state)return;
  list.replaceChildren();history.replaceChildren();deadline=Infinity;
  const now=Date.now()/1000;
@@ -73,19 +87,26 @@ function drawProfiles(){
  const controls=add(row,'div');controls.className='actions';
  if(!active)button(controls,t[3],()=>run('select',p.ID));
  else button(controls,t[4],()=>run('launch',p.ID),'go');
+ button(controls,'Desktop ↗',()=>{
+ const promptText=lang==='ru'?'Сначала полностью закройте Codex Desktop. Запустить с профилем «'+p.Name+'»? Это экспериментальная функция. Проверьте аккаунт в приложении перед работой.':'Quit Codex Desktop completely first. Launch with '+p.Name+'? Experimental. Verify the account in Desktop before working.';
+ if(confirm(promptText))run('desktop',p.ID)
+ });
  button(controls,t[5],()=>{const n=prompt(t[7],p.Name);if(n?.trim())run('rename',p.ID,n)})
  }
  const changes=state.History||[];add(history,'summary',t[6]+' · '+changes.length);
  for(const h of changes.slice(-20).reverse())add(history,'p',new Date(h.At*1000).toLocaleString(lang)+' · '+state.Items.find(x=>x.ID===h.ID)?.Name);
- box.querySelectorAll('button').forEach(b=>b.disabled=pending||!state.Available)
+ box.querySelectorAll('button').forEach(b=>b.disabled=b!==quit&&(pending||!state.Available))
 }
 async function run(action,ID='',Name=''){
  if(pending)return;
- pending=true;const t=tr();msg.textContent=action==='add'?t[8]:t[9];box.querySelectorAll('button').forEach(b=>b.disabled=true);
+ level.disabled=true;pending=true;const t=tr();msg.textContent=action==='add'?t[8]:t[9];box.querySelectorAll('button').forEach(b=>b.disabled=true);
  try{
- const res=await fetch('profiles',{method:'POST',headers:{'X-Lens':'2','Content-Type':'application/json'},body:JSON.stringify({Action:action,ID,Name})});
+ const res=await fetch('profiles',{method:'POST',headers:{'X-Lens':'2','Content-Type':'application/json'},body:JSON.stringify({Action:action,ID,Name,Threshold:Number(level.value),Russian:lang==="ru"})});
+ if(res.status===409&&action==='refresh'){setTimeout(()=>run('list'),3000);msg.textContent='';return}
+ if(action==='desktop'&&res.status===503)throw Error(lang==='ru'?'Не удалось запустить Desktop. Укажите полный путь в LENS_CODEX_DESKTOP и перезапустите Lens.':'Cannot launch Desktop. Set LENS_CODEX_DESKTOP to the executable path and restart Lens.');
  if(!res.ok)throw Error(res.status===401?t[17]:res.status===502?t[18]:t[19]);
- state=await res.json();msg.textContent='';
+ state=await res.json();msg.textContent=action==='desktop'?(lang==='ru'?'Запуск запрошен. Проверьте аккаунт в Desktop.':'Launch requested. Check the account in Desktop.'):'';
+ if(action==='settings' && state.Threshold)msg.textContent=lang==='ru'?'Оставьте Lens в трее. Для проверки выберите «Проверить уведомления».':'Keep Lens running in the tray. Choose Test notification to check delivery.';
  if(['add','rename'].includes(action))await reloadData()
  }catch(e){msg.textContent=e.message}
  finally{pending=false;drawProfiles()}
@@ -97,6 +118,6 @@ new MutationObserver(drawProfiles).observe(document.documentElement,{attributes:
 drawProfiles();
 run('list').then(()=>{if(state?.Available)run('refresh')});
 setInterval(()=>{if(!pending&&state?.Available){if(Date.now()/1000>=deadline)run('refresh');else drawProfiles()}},30000);
-setInterval(()=>{if(state?.Available)run('refresh')},300000)
+setInterval(()=>{if(state?.Available)run('list')},60000)
 })();
 </script>

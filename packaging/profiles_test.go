@@ -83,3 +83,52 @@ done`
 		t.Fatal("failed switch changed selection")
 	}
 }
+
+func TestAlerts(t *testing.T) {
+	used := 90.0
+	s := profiles{Items: []profile{{Name: "Studio", Checked: 100, Five: &window{Used: &used, Reset: 200}, Week: &window{Used: &used, Reset: 300}}}}
+	if len(alerts(&s, 100)) != 0 {
+		t.Fatal("not opted in")
+	}
+	s.Threshold = 10
+	if len(alerts(&s, 100)) != 2 || len(alerts(&s, 101)) != 0 {
+		t.Fatal("threshold deduplication")
+	}
+	p := &s.Items[0]
+	if len(alerts(&s, 201)) != 0 {
+		t.Fatal("timer alone is not confirmation")
+	}
+	used = 0
+	p.Five.Reset = 400
+	p.Stale = true
+	if len(alerts(&s, 202)) != 0 {
+		t.Fatal("stale")
+	}
+	p.Stale = false
+	p.Checked = 203
+	if len(alerts(&s, 203)) != 1 || len(alerts(&s, 204)) != 0 {
+		t.Fatal("reset")
+	}
+}
+func TestDesktop(t *testing.T) {
+	dir := t.TempDir()
+	exe := filepath.Join(dir, "desktop fake")
+	t.Setenv("LENS_CODEX_DESKTOP", exe)
+	if desktop(dir) == nil {
+		t.Fatal("missing desktop")
+	}
+	if err := os.WriteFile(exe, []byte("#!/bin/sh\nprintf '%s' \"$CODEX_HOME\" > \"$CODEX_HOME/seen\"\n"), 0700); err != nil {
+		t.Fatal(err)
+	}
+	if err := desktop(dir); err != nil {
+		t.Fatal(err)
+	}
+	for i := 0; i < 100; i++ {
+		b, _ := os.ReadFile(filepath.Join(dir, "seen"))
+		if string(b) == dir {
+			return
+		}
+		time.Sleep(20 * time.Millisecond)
+	}
+	t.Fatal("wrong home")
+}

@@ -7,14 +7,15 @@ for arch in amd64 arm64; do
  install -m755 ".build/lens/lens-$arch" "$root/usr/bin/codex-usage-lens"
  cp docs/lens.svg "$root/usr/share/icons/hicolor/scalable/apps/codex-usage-lens.svg"
  cp LICENSE "$root/usr/share/doc/codex-usage-lens/copyright"
+ cp packaging/THIRD-PARTY.txt "$root/usr/share/doc/codex-usage-lens/"
  cat > "$root/DEBIAN/control" <<CONTROL
 Package: codex-usage-lens
-Version: 2.0.0
+Version: 2.1.0
 Architecture: $arch
 Maintainer: ituk06 <125300866+ituk06@users.noreply.github.com>
 Section: utils
 Priority: optional
-Depends: xdg-utils
+Depends: xdg-utils, libnotify-bin
 Homepage: https://ituk06.github.io/codex-usage-lens/
 Description: Local Codex CLI profile manager and usage dashboard
 CONTROL

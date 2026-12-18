@@ -33,16 +33,25 @@ footer{padding-block:52px;flex-wrap:wrap}footer a{color:#272727}
 @media(max-width:850px){.hero,.split{grid-template-columns:1fr;gap:38px;padding-block:42px}.split figure{order:2}.stage{min-height:0;padding:9%}nav a:first-child{display:none}.hero p{max-width:610px}h1{font-size:clamp(44px,9vw,66px)}.preview{max-width:570px;margin:auto}}
 @media(max-width:510px){nav{gap:10px}.brand{font-size:16px;gap:6px}.brand img{width:30px}header{gap:6px;font-size:13px}#locale{padding:6px 9px}.btn{font-size:14px;padding:11px 15px}.stage{padding:7% 4%;border-radius:22px}.stage img{border-radius:12px}.tabs button{font-size:13px;padding:7px 11px}p{font-size:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style></head>
+.downloads{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:14px;margin:26px 0}
+.downloads article{padding:21px;background:white;border-radius:20px;display:flex;flex-direction:column;gap:12px}
+.downloads .btn{text-align:center;padding:11px 9px}
+.downloads p{font-size:15px;flex:1}
+.downloads small{line-height:1.55}
+#install{padding:clamp(18px,3vw,42px)}
+#locale{text-decoration:none}
+</style><link rel="alternate" hreflang="en" href="https://ituk06.github.io/codex-usage-lens/"><link rel="alternate" hreflang="ru" href="https://ituk06.github.io/codex-usage-lens/ru.html">
+<link rel="alternate" hreflang="x-default" href="https://ituk06.github.io/codex-usage-lens/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Codex Usage Lens", "applicationCategory": "DeveloperApplication", "softwareVersion": "1.1.0", "url": "https://ituk06.github.io/codex-usage-lens/", "operatingSystem": ["macOS 14+", "Windows x64", "Linux (Debian, Ubuntu)"], "description": "Track OpenAI Codex usage locally by account, project and model. See five-hour limits on Mac. Download the free dashboard for macOS, Windows and Linux.", "downloadUrl": ["https://github.com/ituk06/codex-usage-lens/releases/download/v1.1.0/Codex-Usage-Lens-macOS-universal.dmg", "https://github.com/ituk06/codex-usage-lens/releases/download/v1.1.0/Codex-Usage-Lens-Windows-x64.exe", "https://github.com/ituk06/codex-usage-lens/releases/download/v1.1.0/Codex-Usage-Lens-Linux-amd64.deb", "https://github.com/ituk06/codex-usage-lens/releases/download/v1.1.0/Codex-Usage-Lens-Linux-arm64.deb"], "screenshot": ["https://ituk06.github.io/codex-usage-lens/screenshots/manager-en.png", "https://ituk06.github.io/codex-usage-lens/screenshots/en.png"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "license": "https://github.com/ituk06/codex-usage-lens/blob/main/LICENSE", "sameAs": "https://github.com/ituk06/codex-usage-lens"}</script></head>
 <body>
-<header><a class="brand" href="./"><img src="lens.svg" width="36" alt="">Codex Usage Lens</a><nav><a href="#install" data-ru="Установка">Install</a><a href="https://github.com/ituk06/codex-usage-lens">GitHub ↗</a><button id="locale" aria-label="Switch language">RU</button></nav></header>
+<header><a class="brand" href="./"><img src="lens.svg" width="36" alt="">Codex Usage Lens</a><nav><a href="#install" data-ru="Установка">Install</a><a href="https://github.com/ituk06/codex-usage-lens">GitHub ↗</a><a id="locale" href="ru.html" lang="ru">RU</a></nav></header>
 <main>
 <section class="hero"><div>
 <span class="tag" data-ru="Бесплатно · Открытый код">Free &amp; open source</span>
 <h1 data-ru="Когда вернётся лимит Codex?">When does your Codex limit reset?</h1>
 <p data-ru="В меню Mac видно, сколько осталось на каждом аккаунте и когда обновится пятичасовой лимит. В статистике можно сравнить расход токенов по проектам и моделям.">See the balance and next five-hour reset for each account in your Mac menu bar. Open the dashboard to compare token usage across projects and models.</p>
-<div class="actions"><a class="btn primary" href="#install" data-ru="Скачать статистику ↓">Get the dashboard ↓</a><a class="btn" href="https://github.com/ituk06/codex-usage-lens#native-builds" data-ru="Собрать менеджер ↗">Build the switcher ↗</a></div>
-<small data-ru="Статистика · macOS, Windows и Linux · Python 3.9+">Dashboard · macOS, Windows &amp; Linux · Python 3.9+</small>
+<div class="actions"><a class="btn primary" href="#install" data-ru="Скачать приложение ↓">Download Lens ↓</a><a class="btn" href="https://github.com/ituk06/codex-usage-lens#native-builds" data-ru="Исходный код ↗">Source code ↗</a></div>
+<small data-ru="macOS, Windows и Linux · Без установки Python">macOS, Windows &amp; Linux · No Python required</small>
 </div>
 <figure><div class="stage"><img id="manager" src="screenshots/manager-en.png" alt="Mac account menu with five-hour and weekly usage bars, remaining percentages and reset times"></div>
 <figcaption data-ru="Менеджер для macOS · Пример с тремя аккаунтами">macOS account switcher · Three example accounts</figcaption></figure>
@@ -51,17 +60,26 @@ footer{padding-block:52px;flex-wrap:wrap}footer a{color:#272727}
 <div><h2 data-ru="Куда уходят токены?">Where do your tokens go?</h2>
 <p data-ru="Сравните день, неделю, 30 дней или всю историю. Смотрите входящие и исходящие токены, долю кеша, число запросов и время задач.">Compare today, the last week, 30 days or all time. Break down input, cache, output and reasoning tokens alongside turns and task time.</p>
 <div class="tabs" aria-label="Screenshot preview"><button id="dark" aria-pressed="true" data-ru="Графит · EN">Graphite · EN</button><button id="gradient" aria-pressed="false" data-ru="Градиент · RU">Gradient · RU</button></div></div></section>
-<section id="install"><h2 data-ru="Запуск статистики">Run the dashboard</h2>
-<p data-ru="Скачайте архив, распакуйте и выполните команду в этой папке. Нужен Python 3.9 или новее. Статистика откроется в браузере.">Download and extract the ZIP, then run the command in the extracted folder. You’ll need Python 3.9 or later. The dashboard opens in your browser.</p>
-<div class="actions"><a class="btn primary" href="https://github.com/ituk06/codex-usage-lens/releases/latest/download/Codex-Statistics.zip" data-ru="Скачать ZIP ↓">Download ZIP ↓</a><a class="btn" href="https://github.com/ituk06/codex-usage-lens/releases/latest" data-ru="О релизе ↗">Release notes ↗</a></div>
-<div class="tabs" id="os"><button aria-pressed="true">macOS</button><button aria-pressed="false">Windows</button><button aria-pressed="false">Linux</button></div>
-<pre dir="ltr"><code id="command">sh macOS.command</code></pre>
-<small data-ru="Остановить — Ctrl+C. Проверено на macOS. Запуск на Windows и Linux ещё не проверен.">Stop with Ctrl+C. Tested on macOS. Windows and Linux have not yet been verified.</small></section>
-<details><summary data-ru="Что входит в ZIP?">Does the ZIP include the account switcher?</summary><p data-ru="Архив содержит только статистику. Менеджер аккаунтов доступен в исходном коде для macOS и Windows. На Linux доступна только статистика.">The ZIP contains the dashboard only. The native switcher is available from source for macOS and Windows. Linux supports the dashboard only.</p></details>
+<section id="install"><h2 data-ru="Скачать Codex Usage Lens">Download Codex Usage Lens</h2>
+<p data-ru="Версия 1.1.0 · Бесплатно · Python не нужен">Version 1.1.0 · Free · No Python required</p>
+<div class="downloads">
+<article><h3>macOS</h3><small>14+ · Apple Silicon + Intel</small>
+<p data-ru="Менеджер аккаунтов и статистика. Закройте старую версию и перетащите приложение в «Программы».">Account switcher and dashboard. Quit the old switcher and drag the app to Applications.</p>
+<a class="btn primary" href="https://github.com/ituk06/codex-usage-lens/releases/download/v1.1.0/Codex-Usage-Lens-macOS-universal.dmg" data-ru="Скачать DMG ↓">Download DMG ↓</a></article>
+<article><h3>Windows</h3><small>Windows 10 / 11 · x64</small>
+<p data-ru="Только статистика. Откройте установщик и запустите Codex Usage Lens из меню «Пуск».">Dashboard only. Open the installer, then launch Codex Usage Lens from Start.</p>
+<a class="btn primary" href="https://github.com/ituk06/codex-usage-lens/releases/download/v1.1.0/Codex-Usage-Lens-Windows-x64.exe" data-ru="Скачать EXE ↓">Download EXE ↓</a></article>
+<article><h3>Linux</h3><small>Ubuntu / Debian · x64 + ARM64</small>
+<p data-ru="Только статистика. Откройте пакет в менеджере приложений.">Dashboard only. Open the package with your software manager.</p>
+<a class="btn primary" href="https://github.com/ituk06/codex-usage-lens/releases/download/v1.1.0/Codex-Usage-Lens-Linux-amd64.deb">DEB · x64 ↓</a>
+<a class="btn" href="https://github.com/ituk06/codex-usage-lens/releases/download/v1.1.0/Codex-Usage-Lens-Linux-arm64.deb">DEB · ARM64 ↓</a></article></div>
+<small data-ru="Сборка Mac не прошла нотариализацию Apple. Установщик Windows не подписан и не проверен на Windows. Возможны предупреждения при запуске.">Mac build not notarized by Apple. Windows installer unsigned and untested on Windows. Your system may display a warning.</small>
+<div class="actions"><a href="https://github.com/ituk06/codex-usage-lens/releases/download/v1.1.0/SHA256SUMS">SHA-256 ↗</a><a href="https://github.com/ituk06/codex-usage-lens/releases/tag/v1.1.0" data-ru="О релизе ↗">Release notes ↗</a></div></section>
+<details><summary data-ru="Как проверить пятичасовой лимит Codex?">How can I check my five-hour Codex limit?</summary><p data-ru="На Mac откройте меню Codex Usage Lens. Рядом с аккаунтом видны остаток, время сброса и обратный отсчёт, если тариф предоставляет пятичасовой лимит. В установщиках Windows и Linux доступна только статистика токенов.">On Mac, open the Codex Usage Lens menu. Each eligible account shows its remaining percentage, local reset time and countdown. Windows and Linux installers include usage analytics only.</p></details>
 <details><summary data-ru="Где хранятся данные?">Where does the dashboard read my data?</summary><p data-ru="Просмотрщик читает локальные журналы Codex и показывает статистику через 127.0.0.1. Не делитесь локальной ссылкой. Эта страница показывает только скриншоты.">The viewer reads local Codex logs and serves results on 127.0.0.1. Keep the local URL private. This website displays screenshots only.</p></details>
 <details><summary data-ru="Как расход привязывается к аккаунту?">How are tokens assigned to accounts?</summary><p data-ru="Приложение для Mac записывает смену профиля. Если записи нет, используется создатель чата. При смене аккаунта внутри старого чата возможны неточности. Время параллельных задач суммируется.">The Mac app records account switches. Without a log, the viewer uses the chat creator, which can misattribute older chats after a switch. Parallel task durations are added together.</p></details>
 </main>
-<footer><span data-ru="Независимый проект · Не связан с OpenAI">Independent project · Unaffiliated with OpenAI</span><a href="https://github.com/liuzhao1225/codex-account-switcher">Based on liuzhao1225’s switcher ↗</a><a href="https://github.com/ituk06/codex-usage-lens/blob/main/LICENSE">MIT License</a></footer>
+<footer><span data-ru="Независимый проект · Не связан с OpenAI">Independent project · Unaffiliated with OpenAI</span><a href="https://github.com/liuzhao1225/codex-account-switcher">Based on liuzhao1225’s switcher ↗</a><a href="https://github.com/ituk06/codex-usage-lens/blob/main/LICENSE">MIT License</a><a href="llms.txt">llms.txt</a></footer>
 <script>
 const el=id=>document.getElementById(id);
 function preview(ru){
@@ -70,18 +88,5 @@ function preview(ru){
  el('gradient').setAttribute('aria-pressed',String(ru));el('dark').setAttribute('aria-pressed',String(!ru))
 }
 el('dark').onclick=()=>preview(false);el('gradient').onclick=()=>preview(true);
-function language(ru){
- document.documentElement.lang=ru?'ru':'en';
- document.querySelectorAll('[data-ru]').forEach(n=>{n.dataset.en??=n.textContent;n.textContent=ru?n.dataset.ru:n.dataset.en});
- el('manager').src='screenshots/manager-'+(ru?'ru':'en')+'.png';
- el('locale').textContent=ru?'EN':'RU';preview(ru)
-}
-el('locale').onclick=()=>language(document.documentElement.lang!=='ru');
-language(new URLSearchParams(location.search).get('lang')==='ru');
-const platforms=[...el('os').children];
-platforms.forEach((b,i)=>b.onclick=()=>{
- platforms.forEach(t=>t.setAttribute('aria-pressed',String(t===b)));
- el('command').textContent=['sh macOS.command','cmd /c Windows.cmd','sh Linux.sh'][i]
-});
-platforms[/Win/.test(navigator.platform)?1:/Linux/.test(navigator.platform)?2:0].click();
+if(new URLSearchParams(location.search).get('lang')==='ru'&&document.documentElement.lang==='en')location.replace('ru.html');
 </script></body></html>

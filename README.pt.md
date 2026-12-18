@@ -4,7 +4,9 @@
 
 Estatísticas locais do Codex por conta, modelo e projeto. Compare tokens, pedidos e tempo de tarefas de hoje, 7 dias, 30 dias ou todo o histórico.
 
-[Codex Usage Lens ↗](https://ituk06.github.io/codex-usage-lens/) · **[Baixar estatísticas · ZIP](https://github.com/ituk06/codex-usage-lens/releases/latest/download/Codex-Statistics.zip)** · macOS · Windows · Linux
+[Codex Usage Lens ↗](https://ituk06.github.io/codex-usage-lens/) · [v1.1.0](https://github.com/ituk06/codex-usage-lens/releases/tag/v1.1.0)
+
+[macOS · DMG](https://github.com/ituk06/codex-usage-lens/releases/download/v1.1.0/Codex-Usage-Lens-macOS-universal.dmg) · [Windows · EXE](https://github.com/ituk06/codex-usage-lens/releases/download/v1.1.0/Codex-Usage-Lens-Windows-x64.exe) · [Linux x64 · DEB](https://github.com/ituk06/codex-usage-lens/releases/download/v1.1.0/Codex-Usage-Lens-Linux-amd64.deb) · [Linux ARM64 · DEB](https://github.com/ituk06/codex-usage-lens/releases/download/v1.1.0/Codex-Usage-Lens-Linux-arm64.deb)
 
 **macOS account switcher · Sample accounts**
 
@@ -12,7 +14,13 @@ Estatísticas locais do Codex por conta, modelo e projeto. Compare tokens, pedid
 
 ![Codex · Português](docs/screenshots/en.png)
 
-## Python 3.9+
+## Standalone installers
+
+macOS 14+ includes the switcher and dashboard. Windows x64 and Debian/Ubuntu installers include the dashboard only. No Python required.
+
+## Python 3.9+ · ZIP
+
+**[Baixar estatísticas · ZIP](https://github.com/ituk06/codex-usage-lens/releases/download/stats-1.0.1/Codex-Statistics.zip)** · macOS · Windows · Linux
 
 Extraia o ZIP, instale Python 3.9+ e execute o comando na pasta extraída. O painel abre no navegador. Atualize com ↻ e encerre com Ctrl+C.
 

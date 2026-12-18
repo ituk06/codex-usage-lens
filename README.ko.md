@@ -4,7 +4,9 @@
 
 계정, 모델, 프로젝트별 Codex 통계입니다. 오늘, 7일, 30일 또는 전체 기간의 토큰, 요청 및 작업 시간을 비교하세요.
 
-[Codex Usage Lens ↗](https://ituk06.github.io/codex-usage-lens/) · **[통계 다운로드 · ZIP](https://github.com/ituk06/codex-usage-lens/releases/latest/download/Codex-Statistics.zip)** · macOS · Windows · Linux
+[Codex Usage Lens ↗](https://ituk06.github.io/codex-usage-lens/) · [v1.1.0](https://github.com/ituk06/codex-usage-lens/releases/tag/v1.1.0)
+
+[macOS · DMG](https://github.com/ituk06/codex-usage-lens/releases/download/v1.1.0/Codex-Usage-Lens-macOS-universal.dmg) · [Windows · EXE](https://github.com/ituk06/codex-usage-lens/releases/download/v1.1.0/Codex-Usage-Lens-Windows-x64.exe) · [Linux x64 · DEB](https://github.com/ituk06/codex-usage-lens/releases/download/v1.1.0/Codex-Usage-Lens-Linux-amd64.deb) · [Linux ARM64 · DEB](https://github.com/ituk06/codex-usage-lens/releases/download/v1.1.0/Codex-Usage-Lens-Linux-arm64.deb)
 
 **macOS account switcher · Sample accounts**
 
@@ -12,7 +14,13 @@
 
 ![Codex · 한국어](docs/screenshots/en.png)
 
-## Python 3.9+
+## Standalone installers
+
+macOS 14+ includes the switcher and dashboard. Windows x64 and Debian/Ubuntu installers include the dashboard only. No Python required.
+
+## Python 3.9+ · ZIP
+
+**[통계 다운로드 · ZIP](https://github.com/ituk06/codex-usage-lens/releases/download/stats-1.0.1/Codex-Statistics.zip)** · macOS · Windows · Linux
 
 ZIP을 풀고 Python 3.9 이상을 설치한 다음 해당 폴더에서 아래 명령을 실행하세요. 브라우저에서 열립니다. ↻로 새로 고침하고 Ctrl+C로 종료하세요.
 

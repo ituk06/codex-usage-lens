@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Codex Usage Lens — Статистика токенов и лимиты Codex</title>
+<meta name="description" content="Локальная статистика токенов OpenAI Codex по аккаунтам, проектам и моделям. Лимиты на Mac. Скачать для macOS, Windows и Linux.">
+<link rel="canonical" href="https://ituk06.github.io/codex-usage-lens/ru.html">
+<link rel="icon" href="lens.svg"><meta property="og:image" content="https://ituk06.github.io/codex-usage-lens/screenshots/en.png">
+<meta property="og:title" content="Codex Usage Lens — Local token tracker">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:32px}
+body{margin:0;color:#191919;background:#fdfdfb;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:-.015em}
+a{color:inherit;text-underline-offset:4px}button,a{touch-action:manipulation}button{font:inherit;cursor:pointer;color:inherit}button:focus-visible,a:focus-visible{outline:3px solid #10a37f;outline-offset:3px}
+main,header,footer{max-width:1220px;margin:auto;padding-inline:5%}header,nav,.brand,.actions,footer,.tabs{display:flex;align-items:center;gap:22px}
+header,footer{justify-content:space-between;padding-block:25px}header{font-weight:500;font-size:14px}
+.brand{font-size:19px;font-weight:650;letter-spacing:-.04em;gap:10px}header a,.actions a{text-decoration:none}nav a:hover,footer a:hover{text-decoration:underline}
+#locale,.btn,.tabs button{border:1px solid #dededb;background:transparent;border-radius:40px;padding:11px 19px;font-size:15px;font-weight:550;transition:.18s}
+#locale{padding:7px 13px;font-size:13px}.btn:hover,#locale:hover{background:#eee}.primary,.tabs [aria-pressed=true]{color:white;background:#181818;border-color:#181818}.primary:hover{background:#383838}
+.hero,.split{display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:center;padding:68px 0 94px}
+h1,h2,h3,p{margin:0}h1,h2{font-weight:590;letter-spacing:-.061em;line-height:1.04;text-wrap:balance}h1{font-size:clamp(50px,5.3vw,78px);margin:23px 0}h2{font-size:clamp(38px,4vw,56px);margin-bottom:20px}h3{font-size:21px;letter-spacing:-.035em;font-weight:600}
+p{color:#5d5e60;max-width:490px;font-size:18px}.tag{display:inline-flex;align-items:center;gap:8px;color:#176850;font-weight:550;font-size:14px}.tag:before{content:"";width:8px;height:8px;background:#159a73;border-radius:50%;box-shadow:0 0 0 4px #dff3ea}
+.actions{margin:30px 0 15px;gap:10px;flex-wrap:wrap}small,footer,figcaption{font-size:13px;color:#676969}
+.stage{position:relative;isolation:isolate;border-radius:34px;background:radial-gradient(ellipse at 32% 30%,#f2fff9,transparent 58%),linear-gradient(130deg,#cfebe3,#86c6b4);overflow:hidden;min-height:520px;display:grid;align-content:center;justify-items:center;padding:44px 8%}
+.stage:before{content:"";position:absolute;inset:-35%;z-index:-1;background:repeating-radial-gradient(ellipse at 90% 95%,transparent 0 18px,#fff5 19px,transparent 20px 29px);transform:rotate(-26deg)}
+.stage img{border-radius:16px;box-shadow:0 20px 45px #033c3540,0 3px 8px #001c1740;width:100%;max-width:400px;display:block}
+figcaption{text-align:center;margin-top:12px}figure{margin:0;min-width:0}
+.split{border-top:1px solid #e6e6e3;grid-template-columns:1.2fr 1fr;padding-block:90px;gap:8%}
+.preview{display:block;width:100%;border-radius:24px;box-shadow:0 20px 42px #0001}
+.tabs{gap:4px;border-radius:40px;padding:4px;background:#ededeb;width:fit-content;margin-top:22px}.tabs button{border:0;font-size:14px;padding:8px 15px}
+#install{background:#f1f2ef;border-radius:32px;padding:clamp(24px,5vw,62px);margin-bottom:60px}
+#install p{max-width:760px}pre{padding:20px;color:#a6f4d9;background:#212121;border-radius:16px;font-size:16px;overflow:auto}
+details{border-bottom:1px solid #ddd;padding:19px 0}summary{cursor:pointer;font-size:19px;font-weight:550}details p{font-size:16px;margin-top:14px;max-width:790px}
+footer{padding-block:52px;flex-wrap:wrap}footer a{color:#272727}
+@media(max-width:850px){.hero,.split{grid-template-columns:1fr;gap:38px;padding-block:42px}.split figure{order:2}.stage{min-height:0;padding:9%}nav a:first-child{display:none}.hero p{max-width:610px}h1{font-size:clamp(44px,9vw,66px)}.preview{max-width:570px;margin:auto}}
+@media(max-width:510px){nav{gap:10px}.brand{font-size:16px;gap:6px}.brand img{width:30px}header{gap:6px;font-size:13px}#locale{padding:6px 9px}.btn{font-size:14px;padding:11px 15px}.stage{padding:7% 4%;border-radius:22px}.stage img{border-radius:12px}.tabs button{font-size:13px;padding:7px 11px}p{font-size:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.downloads{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:14px;margin:26px 0}
+.downloads article{padding:21px;background:white;border-radius:20px;display:flex;flex-direction:column;gap:12px}
+.downloads .btn{text-align:center;padding:11px 9px}
+.downloads p{font-size:15px;flex:1}
+.downloads small{line-height:1.55}
+#install{padding:clamp(18px,3vw,42px)}
+#locale{text-decoration:none}
+</style><link rel="alternate" hreflang="en" href="https://ituk06.github.io/codex-usage-lens/"><link rel="alternate" hreflang="ru" href="https://ituk06.github.io/codex-usage-lens/ru.html">
+<link rel="alternate" hreflang="x-default" href="https://ituk06.github.io/codex-usage-lens/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Codex Usage Lens", "applicationCategory": "DeveloperApplication", "softwareVersion": "1.1.0", "url": "https://ituk06.github.io/codex-usage-lens/ru.html", "operatingSystem": ["macOS 14+", "Windows x64", "Linux (Debian, Ubuntu)"], "description": "Локальная статистика токенов OpenAI Codex по аккаунтам, проектам и моделям. Лимиты на Mac. Скачать для macOS, Windows и Linux.", "downloadUrl": ["https://github.com/ituk06/codex-usage-lens/releases/download/v1.1.0/Codex-Usage-Lens-macOS-universal.dmg", "https://github.com/ituk06/codex-usage-lens/releases/download/v1.1.0/Codex-Usage-Lens-Windows-x64.exe", "https://github.com/ituk06/codex-usage-lens/releases/download/v1.1.0/Codex-Usage-Lens-Linux-amd64.deb", "https://github.com/ituk06/codex-usage-lens/releases/download/v1.1.0/Codex-Usage-Lens-Linux-arm64.deb"], "screenshot": ["https://ituk06.github.io/codex-usage-lens/screenshots/manager-ru.png", "https://ituk06.github.io/codex-usage-lens/screenshots/ru.png"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "license": "https://github.com/ituk06/codex-usage-lens/blob/main/LICENSE", "sameAs": "https://github.com/ituk06/codex-usage-lens"}</script></head>
+<body>
+<header><a class="brand" href="ru.html"><img src="lens.svg" width="36" alt="">Codex Usage Lens</a><nav><a href="#install">Установка</a><a href="https://github.com/ituk06/codex-usage-lens">GitHub ↗</a><a id="locale" href="./" lang="en">EN</a></nav></header>
+<main>
+<section class="hero"><div>
+<span class="tag">Бесплатно · Открытый код</span>
+<h1>Когда вернётся лимит Codex?</h1>
+<p>В меню Mac видно, сколько осталось на каждом аккаунте и когда обновится пятичасовой лимит. В статистике можно сравнить расход токенов по проектам и моделям.</p>
+<div class="actions"><a class="btn primary" href="#install">Скачать приложение ↓</a><a class="btn" href="https://github.com/ituk06/codex-usage-lens#native-builds">Исходный код ↗</a></div>
+<small>macOS, Windows и Linux · Без установки Python</small>
+</div>
+<figure><div class="stage"><img id="manager" src="screenshots/manager-ru.png" alt="Mac account menu with five-hour and weekly usage bars, remaining percentages and reset times"></div>
+<figcaption>Менеджер для macOS · Пример с тремя аккаунтами</figcaption></figure>
+</section>
+<section class="split" id="dashboard"><figure><a id="zoom" href="screenshots/ru.png"><img id="stats" class="preview" src="screenshots/ru.png" alt="Codex dashboard showing daily usage and token shares by account"></a><figcaption>Обезличенные данные · Нажмите, чтобы увеличить</figcaption></figure>
+<div><h2>Куда уходят токены?</h2>
+<p>Сравните день, неделю, 30 дней или всю историю. Смотрите входящие и исходящие токены, долю кеша, число запросов и время задач.</p>
+<div class="tabs" aria-label="Screenshot preview"><button id="dark" aria-pressed="true">Графит · EN</button><button id="gradient" aria-pressed="false">Градиент · RU</button></div></div></section>
+<section id="install"><h2>Скачать Codex Usage Lens</h2>
+<p>Версия 1.1.0 · Бесплатно · Python не нужен</p>
+<div class="downloads">
+<article><h3>macOS</h3><small>14+ · Apple Silicon + Intel</small>
+<p>Менеджер аккаунтов и статистика. Закройте старую версию и перетащите приложение в «Программы».</p>
+<a class="btn primary" href="https://github.com/ituk06/codex-usage-lens/releases/download/v1.1.0/Codex-Usage-Lens-macOS-universal.dmg">Скачать DMG ↓</a></article>
+<article><h3>Windows</h3><small>Windows 10 / 11 · x64</small>
+<p>Только статистика. Откройте установщик и запустите Codex Usage Lens из меню «Пуск».</p>
+<a class="btn primary" href="https://github.com/ituk06/codex-usage-lens/releases/download/v1.1.0/Codex-Usage-Lens-Windows-x64.exe">Скачать EXE ↓</a></article>
+<article><h3>Linux</h3><small>Ubuntu / Debian · x64 + ARM64</small>
+<p>Только статистика. Откройте пакет в менеджере приложений.</p>
+<a class="btn primary" href="https://github.com/ituk06/codex-usage-lens/releases/download/v1.1.0/Codex-Usage-Lens-Linux-amd64.deb">DEB · x64 ↓</a>
+<a class="btn" href="https://github.com/ituk06/codex-usage-lens/releases/download/v1.1.0/Codex-Usage-Lens-Linux-arm64.deb">DEB · ARM64 ↓</a></article></div>
+<small>Сборка Mac не прошла нотариализацию Apple. Установщик Windows не подписан и не проверен на Windows. Возможны предупреждения при запуске.</small>
+<div class="actions"><a href="https://github.com/ituk06/codex-usage-lens/releases/download/v1.1.0/SHA256SUMS">SHA-256 ↗</a><a href="https://github.com/ituk06/codex-usage-lens/releases/tag/v1.1.0">О релизе ↗</a></div></section>
+<details><summary>Как проверить пятичасовой лимит Codex?</summary><p>На Mac откройте меню Codex Usage Lens. Рядом с аккаунтом видны остаток, время сброса и обратный отсчёт, если тариф предоставляет пятичасовой лимит. В установщиках Windows и Linux доступна только статистика токенов.</p></details>
+<details><summary>Где хранятся данные?</summary><p>Просмотрщик читает локальные журналы Codex и показывает статистику через 127.0.0.1. Не делитесь локальной ссылкой. Эта страница показывает только скриншоты.</p></details>
+<details><summary>Как расход привязывается к аккаунту?</summary><p>Приложение для Mac записывает смену профиля. Если записи нет, используется создатель чата. При смене аккаунта внутри старого чата возможны неточности. Время параллельных задач суммируется.</p></details>
+</main>
+<footer><span>Независимый проект · Не связан с OpenAI</span><a href="https://github.com/liuzhao1225/codex-account-switcher">Based on liuzhao1225’s switcher ↗</a><a href="https://github.com/ituk06/codex-usage-lens/blob/main/LICENSE">MIT License</a><a href="llms.txt">llms.txt</a></footer>
+<script>
+const el=id=>document.getElementById(id);
+function preview(ru){
+ const url='screenshots/'+(ru?'ru':'en')+'.png';
+ el('zoom').href=el('stats').src=url;
+ el('gradient').setAttribute('aria-pressed',String(ru));el('dark').setAttribute('aria-pressed',String(!ru))
+}
+el('dark').onclick=()=>preview(false);el('gradient').onclick=()=>preview(true);
+preview(true);if(new URLSearchParams(location.search).get('lang')==='ru'&&document.documentElement.lang==='en')location.replace('ru.html');
+</script></body></html>

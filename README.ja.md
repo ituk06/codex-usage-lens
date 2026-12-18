@@ -4,7 +4,9 @@
 
 アカウント、モデル、プロジェクト別に Codex の利用状況を集計。今日、7 日間、30 日間、全期間のトークン、リクエスト、処理時間を比較できます。
 
-[Codex Usage Lens ↗](https://ituk06.github.io/codex-usage-lens/) · **[統計をダウンロード · ZIP](https://github.com/ituk06/codex-usage-lens/releases/latest/download/Codex-Statistics.zip)** · macOS · Windows · Linux
+[Codex Usage Lens ↗](https://ituk06.github.io/codex-usage-lens/) · [v1.1.0](https://github.com/ituk06/codex-usage-lens/releases/tag/v1.1.0)
+
+[macOS · DMG](https://github.com/ituk06/codex-usage-lens/releases/download/v1.1.0/Codex-Usage-Lens-macOS-universal.dmg) · [Windows · EXE](https://github.com/ituk06/codex-usage-lens/releases/download/v1.1.0/Codex-Usage-Lens-Windows-x64.exe) · [Linux x64 · DEB](https://github.com/ituk06/codex-usage-lens/releases/download/v1.1.0/Codex-Usage-Lens-Linux-amd64.deb) · [Linux ARM64 · DEB](https://github.com/ituk06/codex-usage-lens/releases/download/v1.1.0/Codex-Usage-Lens-Linux-arm64.deb)
 
 **macOS account switcher · Sample accounts**
 
@@ -12,7 +14,13 @@
 
 ![Codex · 日本語](docs/screenshots/en.png)
 
-## Python 3.9+
+## Standalone installers
+
+macOS 14+ includes the switcher and dashboard. Windows x64 and Debian/Ubuntu installers include the dashboard only. No Python required.
+
+## Python 3.9+ · ZIP
+
+**[統計をダウンロード · ZIP](https://github.com/ituk06/codex-usage-lens/releases/download/stats-1.0.1/Codex-Statistics.zip)** · macOS · Windows · Linux
 
 ZIP を展開し、Python 3.9 以上をインストールして、展開先で下記のコマンドを実行します。ブラウザで表示されます。↻ で更新、Ctrl+C で停止します。
 

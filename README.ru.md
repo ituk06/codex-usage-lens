@@ -4,7 +4,9 @@
 
 Локальная статистика Codex по аккаунтам, моделям и проектам. Сравнивайте расход токенов, запросы и время задач за сегодня, 7 дней, 30 дней или всю историю.
 
-[Codex Usage Lens ↗](https://ituk06.github.io/codex-usage-lens/?lang=ru) · **[Скачать статистику · ZIP](https://github.com/ituk06/codex-usage-lens/releases/latest/download/Codex-Statistics.zip)** · macOS · Windows · Linux
+[Codex Usage Lens ↗](https://ituk06.github.io/codex-usage-lens/ru.html) · [v1.1.0](https://github.com/ituk06/codex-usage-lens/releases/tag/v1.1.0)
+
+[macOS · DMG](https://github.com/ituk06/codex-usage-lens/releases/download/v1.1.0/Codex-Usage-Lens-macOS-universal.dmg) · [Windows · EXE](https://github.com/ituk06/codex-usage-lens/releases/download/v1.1.0/Codex-Usage-Lens-Windows-x64.exe) · [Linux x64 · DEB](https://github.com/ituk06/codex-usage-lens/releases/download/v1.1.0/Codex-Usage-Lens-Linux-amd64.deb) · [Linux ARM64 · DEB](https://github.com/ituk06/codex-usage-lens/releases/download/v1.1.0/Codex-Usage-Lens-Linux-arm64.deb)
 
 **Менеджер аккаунтов macOS · Демонстрационные данные**
 
@@ -12,7 +14,13 @@
 
 ![Codex · Русский](docs/screenshots/en.png)
 
-## Python 3.9+
+## Без Python
+
+macOS 14+ — менеджер аккаунтов и статистика. Windows x64 и Debian/Ubuntu — только статистика. Python не нужен.
+
+## Python 3.9+ · ZIP
+
+**[Скачать статистику · ZIP](https://github.com/ituk06/codex-usage-lens/releases/download/stats-1.0.1/Codex-Statistics.zip)** · macOS · Windows · Linux
 
 Распакуйте ZIP, установите Python 3.9+ и выполните команду в папке архива. Статистика откроется в браузере. Обновить — ↻, остановить — Ctrl+C.
 

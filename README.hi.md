@@ -4,7 +4,9 @@
 
 खाते, मॉडल और प्रोजेक्ट के अनुसार Codex के स्थानीय आँकड़े। आज, 7 दिन, 30 दिन या पूरे इतिहास के टोकन, अनुरोध और कार्य समय की तुलना करें।
 
-[Codex Usage Lens ↗](https://ituk06.github.io/codex-usage-lens/) · **[आँकड़े डाउनलोड करें · ZIP](https://github.com/ituk06/codex-usage-lens/releases/latest/download/Codex-Statistics.zip)** · macOS · Windows · Linux
+[Codex Usage Lens ↗](https://ituk06.github.io/codex-usage-lens/) · [v1.1.0](https://github.com/ituk06/codex-usage-lens/releases/tag/v1.1.0)
+
+[macOS · DMG](https://github.com/ituk06/codex-usage-lens/releases/download/v1.1.0/Codex-Usage-Lens-macOS-universal.dmg) · [Windows · EXE](https://github.com/ituk06/codex-usage-lens/releases/download/v1.1.0/Codex-Usage-Lens-Windows-x64.exe) · [Linux x64 · DEB](https://github.com/ituk06/codex-usage-lens/releases/download/v1.1.0/Codex-Usage-Lens-Linux-amd64.deb) · [Linux ARM64 · DEB](https://github.com/ituk06/codex-usage-lens/releases/download/v1.1.0/Codex-Usage-Lens-Linux-arm64.deb)
 
 **macOS account switcher · Sample accounts**
 
@@ -12,7 +14,13 @@
 
 ![Codex · हिन्दी](docs/screenshots/en.png)
 
-## Python 3.9+
+## Standalone installers
+
+macOS 14+ includes the switcher and dashboard. Windows x64 and Debian/Ubuntu installers include the dashboard only. No Python required.
+
+## Python 3.9+ · ZIP
+
+**[आँकड़े डाउनलोड करें · ZIP](https://github.com/ituk06/codex-usage-lens/releases/download/stats-1.0.1/Codex-Statistics.zip)** · macOS · Windows · Linux
 
 ZIP खोलें, Python 3.9 या नया संस्करण स्थापित करें और निकाले गए फ़ोल्डर में आदेश चलाएँ। डैशबोर्ड ब्राउज़र में खुलेगा। ↻ से ताज़ा करें और Ctrl+C से रोकें।
 

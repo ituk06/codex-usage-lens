@@ -222,6 +222,7 @@ struct MenuBarPopover: View {
                 isActive: isActive,
                 language: model.settings.language,
                 showsFiveHourUsage: model.settings.showsFiveHourUsage,
+                workspaceReverted: model.revertedWorkspaceAccountIDs.contains(account.id),
                 renewedWindow: model.renewedFiveHourWindows[account.id],
                 now: now
             )

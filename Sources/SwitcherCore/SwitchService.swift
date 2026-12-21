@@ -32,6 +32,10 @@ public struct SwitchService: SwitchServicing {
         let target: AccountProfile
         do {
             target = try await store.profile(id: targetID)
+            // Activating it would silently put Codex on a different workspace than the label.
+            if target.provider == .codex, await store.profileLoginHasRevertedWorkspace(id: targetID) {
+                throw AccountStoreError.workspaceRevertedProfile
+            }
         } catch {
             throw OperationError.stage(.activateTargetCredential, error)
         }
@@ -59,7 +63,9 @@ public struct SwitchService: SwitchServicing {
                 originalProfile = profile
             } else {
                 guard await !store.activeCredentialExists() else {
-                    throw AccountStoreError.activeProfileMissing
+                    throw await store.activeLoginConflictsWithSavedSignIn()
+                        ? AccountStoreError.workspaceSwitchedLogin
+                        : AccountStoreError.activeProfileMissing
                 }
                 originalProfile = nil
             }
@@ -77,7 +83,9 @@ public struct SwitchService: SwitchServicing {
             if let originalProfile {
                 let identity = try await codex.readIdentity(profileHome: await store.activeCodexHome())
                 guard identity.matches(originalProfile) else {
-                    throw AccountStoreError.activeCredentialMismatch
+                    throw await store.activeLoginConflictsWithSavedSignIn()
+                        ? AccountStoreError.workspaceSwitchedLogin
+                        : AccountStoreError.activeCredentialMismatch
                 }
                 try await store.saveCurrentCredential()
             } else if await store.activeCredentialExists() {

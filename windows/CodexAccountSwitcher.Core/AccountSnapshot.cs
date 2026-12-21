@@ -12,10 +12,10 @@ public sealed record Profile(Guid Id, string DisplayName, string? Email, string?
     public string? LabeledEmail => NormalizedNote != null && !string.IsNullOrEmpty(Email) ? Email : null;
     public string ConfirmationTitle => NormalizedNote ?? DisplayName;
 }
-public sealed record UsageGroup(string Name, int RemainingPercent, DateTimeOffset ResetsAt,
+public sealed record UsageGroup(string Name, int RemainingPercent, DateTimeOffset? ResetsAt = null,
     int? FiveHourRemainingPercent = null, DateTimeOffset? FiveHourResetsAt = null);
-public sealed record Usage(int RemainingPercent, DateTimeOffset ResetsAt,
-    int? FiveHourRemainingPercent, DateTimeOffset? FiveHourResetsAt, int? ResetCreditsRemaining = null,
+public sealed record Usage(int RemainingPercent, DateTimeOffset? ResetsAt = null,
+    int? FiveHourRemainingPercent = null, DateTimeOffset? FiveHourResetsAt = null, int? ResetCreditsRemaining = null,
     string? PrimaryGroupName = null, UsageGroup[]? SecondaryGroups = null);
 public sealed record SubscriptionPresentation(
     string Primary,
@@ -115,7 +115,8 @@ public sealed record AccountRow(
     string? UsageError,
     string UsageStatus = "loaded",
     string? Title = null,
-    SubscriptionPresentation? SubscriptionView = null)
+    SubscriptionPresentation? SubscriptionView = null,
+    bool WorkspaceReverted = false)
 {
     public string DisplayTitle => !string.IsNullOrEmpty(Title)
         ? Title

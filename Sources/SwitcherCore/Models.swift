@@ -37,7 +37,7 @@ extension String {
 }
 
 public enum SwitcherVersion {
-    public static let current = "0.2.6"
+    public static let current = "0.2.7"
 }
 
 public enum AccountProvider: String, Codable, CaseIterable, Hashable, Sendable {
@@ -264,14 +264,14 @@ public struct AppSettings: Codable, Equatable, Sendable {
 public struct UsageGroup: Codable, Equatable, Sendable {
     public let name: String
     public let remainingPercent: Int
-    public let resetsAt: Date
+    public let resetsAt: Date?
     public let fiveHourRemainingPercent: Int?
     public let fiveHourResetsAt: Date?
 
     public init(
         name: String,
         remainingPercent: Int,
-        resetsAt: Date,
+        resetsAt: Date? = nil,
         fiveHourRemainingPercent: Int? = nil,
         fiveHourResetsAt: Date? = nil
     ) {
@@ -285,7 +285,7 @@ public struct UsageGroup: Codable, Equatable, Sendable {
 
 public struct WeeklyUsage: Codable, Equatable, Sendable {
     public let remainingPercent: Int
-    public let resetsAt: Date
+    public let resetsAt: Date?
     public let fiveHourRemainingPercent: Int?
     public let fiveHourResetsAt: Date?
     public let resetCreditsRemaining: Int?
@@ -295,7 +295,7 @@ public struct WeeklyUsage: Codable, Equatable, Sendable {
 
     public init(
         remainingPercent: Int,
-        resetsAt: Date,
+        resetsAt: Date? = nil,
         fiveHourRemainingPercent: Int? = nil,
         fiveHourResetsAt: Date? = nil,
         resetCreditsRemaining: Int? = nil,
@@ -439,6 +439,8 @@ public enum AccountStoreError: LocalizedError, Equatable, Sendable {
     case cannotRemoveActiveAccount
     case accountOperationInProgress
     case invalidUsageThreshold
+    case workspaceRevertedProfile
+    case workspaceSwitchedLogin
 
     public var errorDescription: String? {
         switch self {
@@ -460,6 +462,10 @@ public enum AccountStoreError: LocalizedError, Equatable, Sendable {
             "Wait for the current account operation to finish."
         case .invalidUsageThreshold:
             "The low usage reminder requires a threshold from 1% to 99%."
+        case .workspaceRevertedProfile:
+            "This account's saved login has fallen back to a different workspace than its own, so its usage would be wrong. This happens when a Codex version without workspace routing renews a login that was switched to this workspace. Switch to the account it shares a sign-in with, then choose this workspace again in Codex's workspace menu; Switcher saves it automatically."
+        case .workspaceSwitchedLogin:
+            "Codex switched workspace inside another account's sign-in, but Switcher already has a separate sign-in saved for this workspace. Switcher left both logins untouched instead of overwriting one. Switch Codex back to its original workspace, or remove the saved account for this workspace first."
         }
     }
 }

@@ -94,6 +94,7 @@ struct AccountRow: View, @preconcurrency Equatable {
     let isActive: Bool
     let language: AppLanguage
     let showsFiveHourUsage: Bool
+    var workspaceReverted = false
     var renewedWindow: Date?
     var now: Date = Date()
 
@@ -109,7 +110,8 @@ struct AccountRow: View, @preconcurrency Equatable {
               lhs.subscriptionState == rhs.subscriptionState,
               lhs.isActive == rhs.isActive,
               lhs.language == rhs.language,
-              lhs.showsFiveHourUsage == rhs.showsFiveHourUsage
+              lhs.showsFiveHourUsage == rhs.showsFiveHourUsage,
+              lhs.workspaceReverted == rhs.workspaceReverted
         else {
             return false
         }
@@ -140,8 +142,9 @@ struct AccountRow: View, @preconcurrency Equatable {
                         fiveHourSummary(status, formatters: fmt)
                     } else if let usage = usageState.displayedUsage,
                        !showsFiveHourUsage,
-                       !(account.provider == .antigravity && !(usage.secondaryGroups?.isEmpty ?? true)) {
-                        Text(resetText(for: usage.resetsAt, includesDate: true, formatters: fmt))
+                       !(account.provider == .antigravity && !(usage.secondaryGroups?.isEmpty ?? true)),
+                       let resetsAt = usage.resetsAt {
+                        Text(resetText(for: resetsAt, includesDate: true, formatters: fmt))
                             .font(.system(size: 10.5))
                             .foregroundStyle(.secondary)
                             .lineLimit(1)
@@ -204,9 +207,9 @@ struct AccountRow: View, @preconcurrency Equatable {
                 .font(.system(size: 10.5))
                 .foregroundStyle(.secondary)
         case let .unavailable(message):
-            Text(text("usage_unavailable"))
+            Text(text(workspaceReverted ? "workspace_reselect" : "usage_unavailable"))
                 .font(.system(size: 10.5))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(workspaceReverted ? Color.orange : Color.secondary)
                 .help(message)
         case let .loaded(usage), let .stale(usage, _):
             if account.provider == .antigravity {
@@ -225,12 +228,11 @@ struct AccountRow: View, @preconcurrency Equatable {
         let secondaryGroups = usage.secondaryGroups ?? []
         if showsFiveHourUsage {
             VStack(spacing: 5) {
-                if let remaining = usage.fiveHourRemainingPercent,
-                   let resetsAt = usage.fiveHourResetsAt {
+                if let remaining = usage.fiveHourRemainingPercent {
                     limitRow(
                         title: "\(primaryLabel) \(text("five_hour"))",
                         remainingPercent: remaining,
-                        resetsAt: resetsAt,
+                        resetsAt: usage.fiveHourResetsAt,
                         includesDate: false,
                         formatters: fmt,
                         labelWidth: 64
@@ -245,12 +247,11 @@ struct AccountRow: View, @preconcurrency Equatable {
                     labelWidth: 64
                 )
                 ForEach(secondaryGroups, id: \.name) { group in
-                    if let remaining = group.fiveHourRemainingPercent,
-                       let resetsAt = group.fiveHourResetsAt {
+                    if let remaining = group.fiveHourRemainingPercent {
                         limitRow(
                             title: "\(group.name) \(text("five_hour"))",
                             remainingPercent: remaining,
-                            resetsAt: resetsAt,
+                            resetsAt: group.fiveHourResetsAt,
                             includesDate: false,
                             formatters: fmt,
                             labelWidth: 64
@@ -362,7 +363,7 @@ struct AccountRow: View, @preconcurrency Equatable {
     private func limitRow(
         title: String,
         remainingPercent: Int,
-        resetsAt: Date,
+        resetsAt: Date?,
         includesDate: Bool,
         formatters fmt: Formatters,
         labelWidth: CGFloat = 38
@@ -383,11 +384,13 @@ struct AccountRow: View, @preconcurrency Equatable {
                 .foregroundStyle(.secondary)
                 .frame(width: 31, alignment: .trailing)
 
-            Text(resetText(for: resetsAt, includesDate: includesDate, formatters: fmt))
-                .font(.system(size: 9.5).monospacedDigit())
-                .foregroundStyle(.tertiary)
-                .lineLimit(1)
-                .fixedSize(horizontal: true, vertical: false)
+            if let resetsAt {
+                Text(resetText(for: resetsAt, includesDate: includesDate, formatters: fmt))
+                    .font(.system(size: 9.5).monospacedDigit())
+                    .foregroundStyle(.tertiary)
+                    .lineLimit(1)
+                    .fixedSize(horizontal: true, vertical: false)
+            }
         }
     }
 

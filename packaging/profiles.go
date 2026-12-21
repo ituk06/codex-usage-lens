@@ -221,7 +221,7 @@ func refresh(home string, p *profile) bool {
 		}
 		return false
 	}
-	if !request(1, "initialize", map[string]any{"clientInfo": map[string]string{"name": "codex_usage_lens", "version": "2.1.0"}}, new(any)) {
+	if !request(1, "initialize", map[string]any{"clientInfo": map[string]string{"name": "codex_usage_lens", "version": lensVersion}}, new(any)) {
 		return false
 	}
 	send.Encode(map[string]string{"method": "initialized"})

@@ -35,6 +35,7 @@ func tray(m *manager, open, quit func()) {
 		defer lock.Unlock()
 	}
 	open()
+	go m.monitorUpdates()
 	systray.Run(func() {
 		if runtime.GOOS == "windows" {
 			systray.SetIcon(winIcon)

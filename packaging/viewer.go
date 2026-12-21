@@ -239,7 +239,7 @@ func main() {
 	var lock sync.Mutex
 	server := http.Server{ReadHeaderTimeout: 5 * time.Second, IdleTimeout: 30 * time.Second}
 	server.Handler = http.HandlerFunc(func(w http.ResponseWriter, q *http.Request) {
-		if q.Host != host || (q.URL.Path != path+"profiles" && (q.Method != "GET" || (q.URL.Path != path && q.URL.Path != path+"data"))) {
+		if q.Host != host || (q.URL.Path != path+"updates" && q.URL.Path != path+"profiles" && (q.Method != "GET" || (q.URL.Path != path && q.URL.Path != path+"data"))) {
 			http.NotFound(w, q)
 			return
 		}
@@ -247,6 +247,10 @@ func main() {
 		w.Header().Set("X-Frame-Options", "DENY")
 		w.Header().Set("Referrer-Policy", "no-referrer")
 		last.Store(time.Now().Unix())
+		if q.URL.Path == path+"updates" {
+			mgr.updates(w, q)
+			return
+		}
 		if q.URL.Path == path+"profiles" {
 			mgr.handle(w, q)
 			return

@@ -10,12 +10,12 @@ for arch in amd64 arm64; do
  cp packaging/THIRD-PARTY.txt "$root/usr/share/doc/codex-usage-lens/"
  cat > "$root/DEBIAN/control" <<CONTROL
 Package: codex-usage-lens
-Version: 2.1.0
+Version: 2.2.0
 Architecture: $arch
 Maintainer: ituk06 <125300866+ituk06@users.noreply.github.com>
 Section: utils
 Priority: optional
-Depends: xdg-utils, libnotify-bin
+Depends: xdg-utils, libnotify-bin, ca-certificates
 Homepage: https://ituk06.github.io/codex-usage-lens/
 Description: Local Codex CLI profile manager and usage dashboard
 CONTROL

@@ -53,7 +53,34 @@ ru:'Аккаунты CLI|Добавить аккаунт|Обновить|Выб
 const tr=()=> (labels[lang]||labels.en).split('|');
 let state,pending=false,deadline=0;
 function button(p,title,fn,style=''){const b=add(p,'button',title);b.className=style;b.onclick=fn;return b}
+const updates=add(box,'div');updates.className='toolbar';updates.style.cssText='padding-top:14px;margin-top:12px;border-top:1px solid #ffffff20';
+const releaseName=add(updates,'strong','Lens 2.2.0'),autoLabel=add(updates,'label'),autoCheck=add(autoLabel,'input'),autoText=add(autoLabel,'span'),checkBtn=add(updates,'button'),installBtn=add(updates,'button'),result=add(box,'small');
+checkBtn.classList.add('updateControl');autoCheck.type='checkbox';autoCheck.style='accent-color:#74d7b6;vertical-align:middle';installBtn.className='go updateControl';installBtn.hidden=true;
+const strings=()=>lang==='ru'?['Проверять каждый час','Проверить обновления','Установить','Установлена последняя версия','Не удалось проверить обновление. Повторите позже.','Скачать и проверить установщик? Lens закроется при запуске установки.','Установщик запущен. Завершите установку в системе.','Проверяем…','Скачиваем и проверяем подпись…']:['Check hourly','Check for updates','Install','You’re up to date','Update check failed. Try again later.','Download and verify the installer? Lens will close when setup starts.','Setup started. Complete installation in your system.','Checking…','Downloading and verifying…'];
+let latest='',busyUpdate=false;
+function paintUpdate(){
+ const t=strings();autoText.textContent=' '+t[0];checkBtn.textContent=t[1];installBtn.hidden=!latest;installBtn.textContent=t[2]+' '+latest;
+ autoCheck.disabled=checkBtn.disabled=installBtn.disabled=busyUpdate
+}
+async function updateAction(Action){
+ if(busyUpdate)return;
+ const t=strings();if(Action==='install'&&!confirm(t[5]))return;
+ busyUpdate=true;paintUpdate();result.textContent=Action==='install'?t[8]:Action==='check'?t[7]:'';
+ try{
+ const r=await fetch('updates',{method:'POST',headers:{'X-Lens':'2','Content-Type':'application/json'},body:JSON.stringify({Action,Version:latest})});
+ if(!r.ok)throw Error();
+ const v=await r.json();releaseName.textContent='Lens '+v.version;autoCheck.checked=v.auto;
+ if(Action==='check'){latest=v.latest;result.textContent=latest?'':t[3]}
+ if(v.opened){result.textContent=t[6];latest=''}
+ }catch{if(Action==='off'||Action==='on')autoCheck.checked=!autoCheck.checked;result.textContent=t[4]}
+ finally{busyUpdate=false;paintUpdate()}
+}
+autoCheck.onchange=()=>updateAction(autoCheck.checked?'on':'off');
+checkBtn.onclick=()=>updateAction('check');installBtn.onclick=()=>updateAction('install');
+updateAction('status');
+
 function drawProfiles(){
+ paintUpdate();
  quit.textContent=lang==="ru"?"Выйти":"Quit";const t=tr();heading.textContent=t[0];refresh.textContent='↻ '+t[2];plus.textContent='+ '+t[1];hint.textContent=t[15];
  caption.textContent=lang==='ru'?'Напоминания · сброс и остаток ≤ ':'Reminders · reset and balance ≤ ';
  level.options[0].textContent=lang==='ru'?'Выкл.':'Off';
@@ -95,11 +122,11 @@ function drawProfiles(){
  }
  const changes=state.History||[];add(history,'summary',t[6]+' · '+changes.length);
  for(const h of changes.slice(-20).reverse())add(history,'p',new Date(h.At*1000).toLocaleString(lang)+' · '+state.Items.find(x=>x.ID===h.ID)?.Name);
- box.querySelectorAll('button').forEach(b=>b.disabled=b!==quit&&(pending||!state.Available))
+ box.querySelectorAll('button:not(.updateControl)').forEach(b=>b.disabled=b!==quit&&(pending||!state.Available))
 }
 async function run(action,ID='',Name=''){
  if(pending)return;
- level.disabled=true;pending=true;const t=tr();msg.textContent=action==='add'?t[8]:t[9];box.querySelectorAll('button').forEach(b=>b.disabled=true);
+ level.disabled=true;pending=true;const t=tr();msg.textContent=action==='add'?t[8]:t[9];box.querySelectorAll('button:not(.updateControl)').forEach(b=>b.disabled=true);
  try{
  const res=await fetch('profiles',{method:'POST',headers:{'X-Lens':'2','Content-Type':'application/json'},body:JSON.stringify({Action:action,ID,Name,Threshold:Number(level.value),Russian:lang==="ru"})});
  if(res.status===409&&action==='refresh'){setTimeout(()=>run('list'),3000);msg.textContent='';return}

@@ -1,11 +1,12 @@
 # Codex Usage Lens
 
-> Independent MIT-licensed local analytics for OpenAI Codex. Version 2.0.0.
+> Independent MIT-licensed local analytics for OpenAI Codex. macOS 2.2.0 with a dedicated Sparkle feed. Windows and Linux 2.0.0 stable.
 
 - [Product overview](https://ituk06.github.io/codex-usage-lens/): supported platforms, screenshots and downloads
 - [Russian overview](https://ituk06.github.io/codex-usage-lens/ru.html)
 - [Source and README](https://github.com/ituk06/codex-usage-lens)
-- [Release and checksums](https://github.com/ituk06/codex-usage-lens/releases/tag/v2.0.0)
+- [macOS release and checksums](https://github.com/ituk06/codex-usage-lens/releases/tag/v2.2.0)
+- [Windows and Linux release and checksums](https://github.com/ituk06/codex-usage-lens/releases/tag/v2.0.0)
 
 The macOS 14+ universal DMG includes the account switcher, five-hour reset countdown and dashboard. The Windows x64 EXE and Debian/Ubuntu amd64 and arm64 DEBs include local analytics and Codex CLI profiles with usage limits. Install the official Codex CLI on PATH and restart Lens. Choose Add account to sign in, then Switch and Open CLI. Each profile has its own session history. Only new terminals opened from Lens use your selection. Codex Desktop and existing terminals stay unchanged. Linux needs x-terminal-emulator or xterm. No Python installation is needed for these four packages. The optional portable ZIP requires Python.
 
